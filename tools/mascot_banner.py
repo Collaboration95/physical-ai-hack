@@ -56,10 +56,26 @@ TL = [
     (0.00, "rest", OPEN), (0.10, "rest", OPEN), (0.22, "abovePick", OPEN),
     (0.30, "pick", OPEN), (0.35, "pick", SHUT), (0.45, "lift", SHUT),
     (0.58, "abovePlace", SHUT), (0.66, "place", SHUT), (0.71, "place", OPEN),
-    (0.80, "leave", OPEN), (0.92, "rest", OPEN), (1.00, "rest", OPEN),
+    (0.80, "leave", OPEN), (0.92, "rest", OPEN),
 ]
-DUR = "9s"
-T_GRAB, T_DROP = 0.35, 0.71
+MOTION = 0.72                     # share of the cycle spent moving; the rest is the speech pause
+TL = [(t * MOTION, p, j) for t, p, j in TL] + [(1.00, "rest", OPEN)]
+CYCLE_S = 12
+DUR = f"{CYCLE_S}s"
+T_GRAB, T_DROP = 0.35 * MOTION, 0.71 * MOTION
+
+# One quip per cycle, one bubble at a time; all eight play over len(QUIPS) cycles.
+QUIPS = [
+    ["I think, therefore I pick."],
+    ["That was within tolerance."],
+    ["If it fits, it ships."],
+    ["Give me a goal and", "watch me grow."],
+    ["Slow is smooth.", "Smooth is reproducible."],
+    ["Step 1 of 47:", "approach the cube."],
+    ["Every collision is a", "learning opportunity."],
+    ["I saw the logs.", "I have concerns."],
+]
+TALK_FROM, TALK_TO = T_DROP + 0.03, 0.975   # within each cycle
 
 INK = "#1b2436"
 YEL, YEL_D, YEL_L = "#ffcf3f", "#f0a91c", "#ffe58a"
@@ -158,17 +174,45 @@ spark_tr, spark_anim = vis([(T_DROP + 0.01, T_DROP + 0.12)])
 # pupil looks: at viewer -> pick -> place -> viewer
 if STATIC_T is None:
     look = (f'<animateTransform attributeName="transform" type="translate" '
-            f'values="0 0;0 0;3.5 2.5;3.5 2.5;5 0;5 0;0 0;0 0" keyTimes="0;0.12;0.2;0.42;0.55;0.75;0.85;1" '
+            f'values="0 0;0 0;3.5 2.5;3.5 2.5;5 0;5 0;-5 -3;-5 -3;0 0" '
+            f'keyTimes="0;0.08;0.15;0.30;0.40;0.52;0.58;0.94;1" '
             f'dur="{DUR}" repeatCount="indefinite"/>')
     blink = (f'<animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1;1 0;1 0;1 1;1 0;1 0" '
-             f'keyTimes="0;0.08;0.095;0.11;0.88;0.895;0.91;1" dur="{DUR}" repeatCount="indefinite"/>')
+             f'keyTimes="0;0.06;0.07;0.08;0.85;0.86;0.87;1" dur="{DUR}" repeatCount="indefinite"/>')
     look_tr = blink_tr = ""
 else:
     look, blink = "", ""
     look_tr, blink_tr = ' transform="translate(3 1)"', ' transform="scale(1 0)"'
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Jibnip, a yellow robot arm with one big eye, picks up a teal cube and places it on a target pad.">
-  <title>Jibnip picks and places a cube</title>
+
+def bubbles():
+    """Speech bubbles left of the arm, tail pointing at the eye. One visible per cycle."""
+    n, total = len(QUIPS), f"{CYCLE_S * len(QUIPS)}s"
+    out = []
+    for i, lines in enumerate(QUIPS):
+        h = 22 + 22 * len(lines)
+        y0 = 104 - h
+        txt = "".join(f'<text x="158" y="{y0 + 30 + 22 * k}" text-anchor="middle">{line}</text>'
+                      for k, line in enumerate(lines))
+        if STATIC_T is not None:
+            op = ' opacity="1"' if (i == 0 and TALK_FROM <= STATIC_T < TALK_TO) else ' opacity="0"'
+            anim = ""
+        else:
+            a, b = (i + TALK_FROM) / n, (i + TALK_TO) / n
+            f = 0.15 / (CYCLE_S * n)   # ~150 ms fade
+            kt = [0, a, a + f, b - f, b, 1]
+            vals = [0, 0, 1, 1, 0, 0]
+            op = ' opacity="0"'
+            anim = (f'<animate attributeName="opacity" values="{";".join(map(str, vals))}" '
+                    f'keyTimes="{";".join(f"{k:.5f}" for k in kt)}" dur="{total}" repeatCount="indefinite"/>')
+        out.append(f'''<g{op}>{anim}
+      <path d="M56 {y0} H260 Q276 {y0} 276 {y0 + 16} V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V{y0 + 16} Q40 {y0} 56 {y0} Z" fill="#ffffff" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>
+      <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="{INK}">{txt}</g>
+    </g>''')
+    return "\n    ".join(out)
+
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Jibnip, a yellow robot arm with one big eye, picks up a teal cube, places it on a pad, then says one of eight quips in a speech bubble. The quip changes every cycle.">
+  <title>Jibnip picks, places, and has thoughts about it</title>
   <defs>
     <linearGradient id="yelV" x1="0" x2="1"><stop offset="0" stop-color="{YEL_L}"/><stop offset=".45" stop-color="{YEL}"/><stop offset="1" stop-color="{YEL_D}"/></linearGradient>
     <linearGradient id="yelH" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{YEL_L}"/><stop offset=".45" stop-color="{YEL}"/><stop offset="1" stop-color="{YEL_D}"/></linearGradient>
@@ -199,6 +243,9 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
     <g transform="translate({PAD_X} {PAD_TOP - CUBE/2})"{spark_tr} stroke="{YEL_D}" stroke-width="3" stroke-linecap="round">{spark_anim}
       <path d="M-21 -5 l-8 -4 M-22 4 l-9 2 M21 -5 l8 -4 M22 4 l9 2"/>
     </g>
+
+    <!-- speech bubbles: one quip per cycle -->
+    {bubbles()}
 
     <!-- base -->
     <g transform="translate({BX} {GROUND})">
