@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physical AI hack brief</title>
+<meta name="claude:search" content="A one-page brief for a one-day robot-arm hackathon: rules, deliverables, judging, and what the RUA robot SDK, OpenAI models and Supabase can and cannot do. Diagrams show the build timeline and the agent-to-robot control loop, with tables of model costs and platform limits. Think of it as a team's pre-hackathon constraints sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#111111,#eee9e2);--mute:light-dark(#5b5650,#a59d93);
+--line:light-dark(#cfcac2,#3a3530);--acc:light-dark(#c8371e,#f0674c);--accbg:light-dark(#f6e1dc,#3a1f19);--ok:light-dark(#1d6b55,#5fd0ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}td:first-child code{white-space:nowrap}code{overflow-wrap:anywhere;font-size:.9em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+html{scroll-padding-top:72px}
+a{color:var(--acc)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px}
+.banner{display:block;width:100%;max-width:768px;height:auto;margin:0 auto}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:18px 0 12px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h3{font-size:18px;margin:22px 0 8px}
+.lead{font-size:19px;max-width:62ch;margin:0}
+.sub{color:var(--mute);max-width:70ch;margin:0 0 18px}
+nav{position:static;background:var(--bg);border-bottom:1px solid var(--line);margin-top:20px}
+nav .scroll{display:flex;gap:18px;padding:12px 0;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--acc)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin:26px 0 0;background:var(--line);border:1px solid var(--line)}
+.fig{background:var(--panel);padding:14px 16px}
+.fig b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.fig span{color:var(--mute);font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+/* timeline */
+.tl{display:flex;height:58px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-top:18px}
+.tl div{display:flex;flex-direction:column;justify-content:center;padding:0 10px;font-size:14px;line-height:1.2;border-right:2px solid var(--bg)}
+.tl div:last-child{border-right:0}
+.tl small{opacity:.75}
+.t-in{background:var(--panel)}.t-b{background:var(--ink);color:var(--bg)}.t-f,.t-w{background:var(--accbg)}
+.stop{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.stop b{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+.hot td:first-child{color:var(--acc);font-weight:700}
+ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:4px 0}
+.gap{border-left:4px solid var(--acc);padding:2px 0 2px 14px;margin:12px 0}
+.gap b{display:block}
+figure{margin:20px 0 0}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+svg.d{width:100%;height:auto;display:block;color:var(--ink)}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 130px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:20px;background:var(--ink);border-radius:3px}
+.bar.a i{background:var(--acc)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--accbg);color:var(--acc);vertical-align:2px}
+.tag.ok{background:transparent;border:1px solid var(--ok);color:var(--ok)}
+.check li{list-style:none;margin:6px 0 6px -20px}
+.check li::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px;margin-right:10px;vertical-align:-2px}
+.mascots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.mascots div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.mascots b{display:block}
+.mascots .pick{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
+.bar{grid-template-columns:84px minmax(0,1fr) 96px}.tl div{padding:0 6px;font-size:12px}.tl small{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="w">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 200" class="banner" role="img" aria-label="Jibnip, a yellow robot arm with one big eye, picks up a teal cube and places it on a target pad.">
+  <title>Jibnip picks and places a cube</title>
+  <defs>
+    <linearGradient id="yelV" x1="0" x2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".45" stop-color="#ffcf3f"/><stop offset="1" stop-color="#f0a91c"/></linearGradient>
+    <linearGradient id="yelH" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".45" stop-color="#ffcf3f"/><stop offset="1" stop-color="#f0a91c"/></linearGradient>
+    <linearGradient id="cube" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8cf3e4"/><stop offset=".35" stop-color="#22d3bb"/><stop offset="1" stop-color="#139e8c"/></linearGradient>
+    <linearGradient id="base" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7b8ca3"/><stop offset="1" stop-color="#3c4a5e"/></linearGradient>
+    <radialGradient id="eye" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecf5"/></radialGradient>
+    <filter id="halo" x="-10%" y="-10%" width="120%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/>
+      <feFlood flood-color="#ffffff" flood-opacity=".9"/>
+      <feComposite in2="d" operator="in" result="o"/>
+      <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#halo)">
+    <!-- ground shadow + target pad -->
+    <ellipse cx="322" cy="179" rx="58" ry="5" fill="#1b2436" opacity=".18"/>
+    <g transform="translate(474 148)">
+      <rect x="-24" y="0" width="48" height="30" rx="5" fill="url(#base)" stroke="#1b2436" stroke-width="2.5"/>
+      <rect x="-18" y="-3" width="36" height="6" rx="3" fill="#22d3bb" stroke="#1b2436" stroke-width="2"/>
+      <path d="M-14 10 l6 6 M-2 10 l6 6 M10 10 l4 4" stroke="#8796ad" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(414.00 166.00)"><animate attributeName="opacity" values="1;0;1;1" keyTimes="0.000;0.350;0.985;1.000" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+      <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="url(#cube)" stroke="#1b2436" stroke-width="2.5"/>
+      <path d="M-7.0 -8.0 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="0" y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="800" font-size="13" fill="#1b2436" opacity=".55">AI</text>
+    </g>
+    <g transform="translate(474.00 136.00)"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.710;0.985;1.000" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+      <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="url(#cube)" stroke="#1b2436" stroke-width="2.5"/>
+      <path d="M-7.0 -8.0 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="0" y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="800" font-size="13" fill="#1b2436" opacity=".55">AI</text>
+    </g>
+
+    <!-- sparkle on drop -->
+    <g transform="translate(474 136.0)" stroke="#f0a91c" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.720;0.830;1.000" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+      <path d="M-21 -5 l-8 -4 M-22 4 l-9 2 M21 -5 l8 -4 M22 4 l9 2"/>
+    </g>
+
+    <!-- base -->
+    <g transform="translate(322 178)">
+      <rect x="-52" y="-12" width="104" height="12" rx="4" fill="url(#base)" stroke="#1b2436" stroke-width="2.5"/>
+      <circle cx="-40" cy="-6" r="2" fill="#3c4a5e"/><circle cx="40" cy="-6" r="2" fill="#3c4a5e"/>
+      <path d="M-34 -12 q0 -30 34 -34 q34 4 34 34 z" fill="url(#yelV)" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M-24 -18 q2 -18 18 -22" stroke="#ffe58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- cable -->
+      <path d="M30 -16 q30 4 22 -40" stroke="#2b3446" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+    </g>
+
+    <!-- arm chain -->
+    <g transform="translate(322 132)">
+      <g><animateTransform attributeName="transform" type="rotate" values="-10.00;-10.00;1.50;17.30;17.30;-5.10;38.30;41.50;41.50;34.90;-10.00;-10.00" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+        <rect x="-13.0" y="-90" width="26" height="96" rx="13.0" fill="url(#yelV)" stroke="#1b2436" stroke-width="2.5"/><path d="M-8.0 -76 V-8" stroke="#ffe58a" stroke-width="3" stroke-linecap="round" opacity=".9"/><rect x="-4" y="-57" width="8" height="30" rx="4" fill="#f0a91c" opacity=".55"/>
+        <g transform="translate(0 -84)">
+          <g><animateTransform attributeName="transform" type="rotate" values="14.00;14.00;24.59;30.61;30.61;25.99;-40.64;-25.89;-25.89;-35.53;14.00;14.00" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+            <rect x="-6" y="-13.0" width="112" height="26" rx="13.0" fill="url(#yelH)" stroke="#1b2436" stroke-width="2.5"/><path d="M8 -8.0 H92" stroke="#ffe58a" stroke-width="3" stroke-linecap="round" opacity=".9"/><rect x="32" y="-4" width="36" height="8" rx="4" fill="#f0a91c" opacity=".55"/>
+            <g transform="translate(100 0)">
+              <g><animateTransform attributeName="transform" type="rotate" values="-4.00;-4.00;-26.09;-47.91;-47.91;-20.89;2.34;-15.61;-15.61;0.63;-4.00;-4.00" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+                <rect x="-15" y="-4" width="30" height="22" rx="6" fill="url(#yelH)" stroke="#1b2436" stroke-width="2.5"/>
+                <rect x="-20" y="14" width="40" height="8" rx="3" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
+                <g transform="translate(0.00 40.00)"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.350;0.710;1.000" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+      <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="url(#cube)" stroke="#1b2436" stroke-width="2.5"/>
+      <path d="M-7.0 -8.0 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="0" y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="800" font-size="13" fill="#1b2436" opacity=".55">AI</text>
+    </g>
+                <g><animateTransform attributeName="transform" type="translate" values="-19.00 0;-19.00 0;-19.00 0;-19.00 0;-13.00 0;-13.00 0;-13.00 0;-13.00 0;-19.00 0;-19.00 0;-19.00 0;-19.00 0" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+        <path d="M-7 18 h7 v30 q0 6 3 6 h-1 q-3 0 -3 -6 z" transform="translate(0 0)" fill="#2b3446" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M-5 24 v20" stroke="#4b5871" stroke-width="2" stroke-linecap="round"/>
+      </g>
+                <g><animateTransform attributeName="transform" type="translate" values="19.00 0;19.00 0;19.00 0;19.00 0;13.00 0;13.00 0;13.00 0;13.00 0;19.00 0;19.00 0;19.00 0;19.00 0" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+        <path d="M0 18 h7 v30 q0 6 -3 6 h-1 q-3 0 -3 -6 z" transform="translate(0 0)" fill="#2b3446" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M5 24 v20" stroke="#4b5871" stroke-width="2" stroke-linecap="round"/>
+      </g>
+              </g>
+              <circle r="11" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/><circle r="6.050000000000001" fill="#3a465c"/><circle cx="4.2" cy="4.3" r="1.4" fill="#11161f"/><circle cx="-4.5" cy="4.1" r="1.4" fill="#11161f"/><circle cx="-4.4" cy="-4.2" r="1.4" fill="#11161f"/><circle cx="4.3" cy="-4.3" r="1.4" fill="#11161f"/><circle r="2.6" fill="#8796ad"/>
+            </g>
+          </g>
+          <circle r="12" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/><circle r="6.6000000000000005" fill="#3a465c"/><circle cx="4.6" cy="4.7" r="1.4" fill="#11161f"/><circle cx="-4.9" cy="4.5" r="1.4" fill="#11161f"/><circle cx="-4.8" cy="-4.5" r="1.4" fill="#11161f"/><circle cx="4.7" cy="-4.7" r="1.4" fill="#11161f"/><circle r="2.6" fill="#8796ad"/>
+        </g>
+      </g>
+      <!-- shoulder servo is the eye -->
+      <circle r="19" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
+      <circle r="15" fill="url(#eye)" stroke="#1b2436" stroke-width="1.5"/>
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;3.5 2.5;3.5 2.5;5 0;5 0;0 0;0 0" keyTimes="0;0.12;0.2;0.42;0.55;0.75;0.85;1" dur="9s" repeatCount="indefinite"/>
+        <circle r="7.5" fill="#1b2436"/><circle cx="2.6" cy="-2.8" r="2.4" fill="#fff"/>
+      </g>
+      <g><animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1;1 0;1 0;1 1;1 0;1 0" keyTimes="0;0.08;0.095;0.11;0.88;0.895;0.91;1" dur="9s" repeatCount="indefinite"/>
+        <circle r="15.5" fill="#2b3446"/>
+        <path d="M-13 0 q13 5 26 0" stroke="#8796ad" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>
+  <h1>One arm, seven hours, four people. It has to work on stage.</h1>
+  <p class="lead">Every team gets one SO-101 arm and must build on Hebbian's RUA SDK with OpenAI models. The top five demo live, and the panel judges on <b>creativity under constraints, reliability, X factor and room impact</b>. The SDK moves the arm safely. Seeing the object and making the grasp work is your job.</p>
+  <div class="figs">
+    <div class="fig"><b>4</b><span>people, exactly. No solo, no remote</span></div>
+    <div class="fig"><b>1</b><span>SO-101 arm per team (bring more if you need them)</span></div>
+    <div class="fig"><b>~7 h</b><span>real build time before the hard stop</span></div>
+    <div class="fig"><b>60 s</b><span>public YouTube demo, due at the hard stop</span></div>
+    <div class="fig"><b>3 + 2</b><span>minutes of pitch and Q&amp;A, top 5 only</span></div>
+  </div>
+  <figure>
+    <div class="tl" role="img" aria-label="Timeline: about 1 hour of check-in and briefing, about 7 hours of building, then the hard stop, 1 hour to finals and 1 hour to winners.">
+      <div class="t-in" style="flex:1">Check-in<small>+ rules</small></div>
+      <div class="t-b" style="flex:7">Build, ~7 h<small>lunch is inside this</small></div>
+      <div class="t-f" style="flex:1">Finals<small>top 5</small></div>
+      <div class="t-w" style="flex:1">Winners</div>
+    </div>
+    <div class="stop"><span>Doors</span><span><b>▲ Hard stop: everything submitted</b></span><span>+2 h</span></div>
+    <figcaption>Relative timeline. The video, social posts and repo link are all due at the hard stop, before finals. Keep the last ~45 minutes for filming.</figcaption>
+  </figure>
+</header>
+
+<nav><div class="w scroll">
+  <a href="#ask">The ask</a><a href="#loop">The loop</a><a href="#rua">RUA SDK</a><a href="#openai">OpenAI</a><a href="#skydive">Skydive vs Freefall</a><a href="#supabase">Supabase</a><a href="#room">The panel</a><a href="#todo">Before the day</a><a href="#mascot">Mascot</a>
+</div></nav>
+
+<main>
+<section id="ask"><div class="w">
+  <h2>They want surprise that actually works</h2>
+  <p class="sub">There are no tracks and no problem statement, just the brief and four criteria. Weights aren't published.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3 style="margin-top:0">The brief</h3>
+      <p style="margin:0">AI agents already operate software (computer use). Robot Use Agents extend that to robots: <b>give an AI agent a goal and it controls a robot through a set of tools.</b> It closes with "Surprise us."</p>
+      <h3>Hard rules</h3>
+      <ul class="tight"><li>RUA SDK and OpenAI models are both required</li><li>Teams of exactly 4</li><li>A submission in the wrong format "may be voided"</li></ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Judging, and what it means in practice</h3>
+      <table class="stack"><thead><tr><th>Criterion</th><th>In practice</th></tr></thead><tbody>
+        <tr class="hot"><td>Innovation &amp; creativity</td><td>"How you worked around the constraints": one arm, no grasp skill, slow LLM steps. Make a feature of a limit.</td></tr>
+        <tr class="hot"><td>Reliability</td><td>"Does it actually work." Robotics founders will judge it. Know your success rate.</td></tr>
+        <tr><td>X factor</td><td>Above and beyond: a second arm, a recovery moment, a twist nobody else has.</td></tr>
+        <tr><td>Style</td><td>"Was the room impressed." Plan the stage moment, not just the code.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <h3>Submission (all four, at the hard stop)</h3>
+  <ul class="tight check"><li>A one-line team background</li><li>A 60-second public YouTube demo</li><li>LinkedIn <b>and</b> X posts with the video</li><li>Public GitHub repo link (this repo)</li></ul>
+</div></section>
+
+<section id="loop"><div class="w">
+  <h2>The loop is turn-based, not real-time</h2>
+  <p class="sub">RUA is a typed-job server. Your agent sends a whole motion job, the server checks it, and the controller runs it at 50 Hz. Then the agent looks again. Each step is a full model turn. RUA ships the grey boxes; you build the yellow ones.</p>
+  <figure>
+  <div class="scroll"><svg class="d" style="min-width:760px" viewBox="0 0 1000 430" role="img" aria-label="Control loop: the agent loop calls run_job and observe_robot on the RUA server, which compiles the job and streams it over gRPC to a 50 Hz controller that drives the SO-101 over serial. Cameras feed JPEG snapshots back to the agent. Supabase sits beside the loop for telemetry, memory, jobs and an MCP interface.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-family="Schibsted Grotesk,system-ui,sans-serif" font-size="13" fill="currentColor">
+      <!-- you build -->
+      <rect x="10" y="40" width="220" height="150" rx="10" fill="#ffcf3f" stroke="currentColor" stroke-width="1.5"/>
+      <text x="24" y="66" font-weight="800" font-size="15" fill="#111">Your agent loop</text>
+      <text x="24" y="90" fill="#111">fast act: gpt-6.1-terra</text>
+      <text x="24" y="110" fill="#111">plan / check: gpt-6.3-astra</text>
+      <text x="24" y="130" fill="#111">+ your own tools</text>
+      <text x="24" y="150" fill="#111">(Python / TS SDK, or MCP)</text>
+      <text x="24" y="176" fill="#111" font-size="12">Responses API</text>
+      <!-- RUA server -->
+      <rect x="320" y="40" width="250" height="150" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="334" y="66" font-weight="800" font-size="15">RUA server</text>
+      <text x="334" y="92">compiler: validates typed job</text>
+      <text x="334" y="112">runtime: arm reservation, session</text>
+      <text x="334" y="132">IK feasibility, self-collision,</text>
+      <text x="334" y="150">table guard</text>
+      <text x="334" y="176" font-size="12" opacity=".7">history (SQLite / Postgres)</text>
+      <!-- controller -->
+      <rect x="660" y="40" width="150" height="150" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="674" y="66" font-weight="800" font-size="15">Controller</text>
+      <text x="674" y="92">50 Hz motor loop</text>
+      <text x="674" y="112">IK + planner</text>
+      <text x="674" y="132">effort trip 80%</text>
+      <text x="674" y="152">max 2.5 rad/s</text>
+      <!-- arm -->
+      <rect x="880" y="40" width="110" height="150" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <text x="935" y="105" text-anchor="middle" font-weight="800" font-size="16">SO-101</text>
+      <text x="935" y="125" text-anchor="middle" font-size="12" opacity=".7">or MuJoCo sim</text>
+      <!-- arrows -->
+      <line x1="230" y1="90" x2="318" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="274" y="82" text-anchor="middle" font-size="12">run_job</text>
+      <line x1="320" y1="140" x2="232" y2="140" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="274" y="158" text-anchor="middle" font-size="12">outcome</text>
+      <line x1="570" y1="115" x2="658" y2="115" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="614" y="107" text-anchor="middle" font-size="12">gRPC stream</text>
+      <line x1="810" y1="115" x2="878" y2="115" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="844" y="107" text-anchor="middle" font-size="12">serial</text>
+      <!-- camera return -->
+      <path d="M935 190 V240 H120 V192" fill="none" stroke="#c8371e" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+      <text x="530" y="232" text-anchor="middle" fill="#c8371e" font-weight="700">observe_robot: joints + up to 8 JPEGs (wrist / overhead / phone via LiveKit), no pixel-to-world mapping</text>
+      <!-- supabase -->
+      <rect x="10" y="290" width="980" height="130" rx="10" fill="#ffcf3f" fill-opacity=".18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="24" y="314" font-weight="800" font-size="15">Supabase, beside the loop (you build)</text>
+      <g font-size="13">
+        <text x="24" y="342" font-weight="700">Realtime broadcast</text><text x="24" y="360">binary frames + joints</text><text x="24" y="378">to a live dashboard,</text><text x="24" y="396">replay for late joiners</text>
+        <text x="224" y="342" font-weight="700">Edge Function MCP</text><text x="224" y="360">arm as MCP tools,</text><text x="224" y="378">Auth + RLS decide</text><text x="224" y="396">who may move it</text>
+        <text x="424" y="342" font-weight="700">Queues (pgmq)</text><text x="424" y="360">one arm = serialize</text><text x="424" y="378">jobs from many</text><text x="424" y="396">people / agents</text>
+        <text x="624" y="342" font-weight="700">pgvector memory</text><text x="624" y="360">"how did I grasp</text><text x="624" y="378">this last time?"</text>
+        <text x="824" y="342" font-weight="700">Storage</text><text x="824" y="360">episode frames,</text><text x="824" y="378">MCAP recordings</text>
+      </g>
+      <line x1="120" y1="290" x2="120" y2="248" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="128" y="272" font-size="12">tool calls, logs</text>
+    </g>
+  </svg></div>
+  <figcaption>One agent step = observe → reason → send job → the arm settles (≥0.15 s dwell, up to 2 s settle) → observe again. For anything reactive, try RUA's interactive jobs mode.</figcaption>
+  </figure>
+</div></section>
+
+<section id="rua"><div class="w">
+  <h2>RUA gives you safe motion, not manipulation</h2>
+  <p class="sub">Repo version v0.2.6, written in Rust with Python and TypeScript clients. Five releases in the five days before the event, so pin the exact version.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3 style="margin-top:0">Tools the agent gets</h3>
+      <table class="stack"><thead><tr><th>Tool</th><th>Does</th></tr></thead><tbody>
+        <tr><td><code>run_job</code></td><td>A list of steps. Each is a pose (<code>position_mm</code> + approach down/forward + jaw yaw) or joint angles, with <code>gripper_opening</code> 0–1, waypoints, timing and speed caps.</td></tr>
+        <tr><td><code>preview_pose</code></td><td>IK check without moving. Use it before every risky move.</td></tr>
+        <tr><td><code>observe_robot</code></td><td>Joints, outcome (<code>reached</code>, <code>limited</code>, <code>stopped_short</code>…) and camera frames.</td></tr>
+        <tr><td><code>stop</code>, <code>rehome</code></td><td>Hold position, or return home.</td></tr>
+        <tr><td><code>/mcp</code></td><td>The same tools over MCP over HTTP. This shipped the day before the event.</td></tr>
+      </tbody></table>
+      <h3>Also in the box</h3>
+      <ul class="tight">
+        <li><b>MuJoCo sim</b> with 1–2 arms and wrist/overview cameras, so you can work without hardware. It needs the Rust server built from source, so build the night before.</li>
+        <li>A browser <b>viewer</b> with a 3D view, cameras, manual control and run playback.</li>
+        <li><b>MCAP recording</b> of sessions, plus a <code>demonstration_label</code> field on jobs.</li>
+        <li>Agent adapters for OpenAI (default <code>gpt-6.3-astra</code>), Claude and Gemini.</li>
+        <li>Two hosting options: an organiser-hosted "RUA Cloud" arm (<code>rua auth login</code>), or a local server on macOS 14+ or Ubuntu 24.04.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">What you'll have to build</h3>
+      <div class="gap"><b>No grasp skill</b>A grasp is a pose move plus a gripper close. "Contact" is inferred from the gripper stopping short, which doesn't prove the grip is secure.</div>
+      <div class="gap"><b>No pixel-to-world mapping</b>There's no camera extrinsics helper, and OpenAI's docs say the models struggle with precise spatial localisation. Use fiducial markers, a fixed overhead camera with a hand-made calibration, or fixed known positions.</div>
+      <div class="gap"><b>Collision checks are blind to objects</b>Only self-collision and the table plane are checked. Your props can be hit.</div>
+      <div class="gap"><b>Pose goals follow joint-space paths</b>Split each pick into approach → descend → close → lift, or the arm will swing through the object. The tool frame is not the fingertip.</div>
+      <div class="gap"><b>One shared session per arm</b>Four teammates on one arm share one session, which drops after 30 minutes idle. The robot ID changes if the hardware changes.</div>
+      <div class="gap"><b>No learning pipeline</b>No LeRobot, ACT or VLA training. There's an optional ONNX pose-reaching controller, but you bring the model.</div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:16px">Example apps in the repo: <code>hello_robot</code>, <code>agent_quickstart</code>, the TS agent and viewer, <code>inspect-blocks</code> (answers yes/no by nodding or shaking), <code>image-qa</code> (web search answered with a gesture), and the MuJoCo sim. These show the baseline every team starts from.</p>
+</div></section>
+
+<section id="openai"><div class="w">
+  <h2>Use the cheap model for the loop and Astra to think</h2>
+  <p class="sub">$100 of API credit per person, $400 per team. The four GPT-6 models all take images, call tools and have a 1M context.</p>
+  <div class="grid2">
+    <div class="panel">
+      <table class="stack"><thead><tr><th>Model</th><th>$/1M in · out</th><th>Role here</th></tr></thead><tbody>
+        <tr class="hot"><td>gpt-6.3-astra</td><td>$8 · $40</td><td>Planning, spatial reasoning, judging success. Only Astra has <code>video_read</code> and persistent reasoning. It's RUA's default model.</td></tr>
+        <tr><td>gpt-6.2-sol</td><td>$2 · $10</td><td>A planner you can afford to call often.</td></tr>
+        <tr class="hot"><td>gpt-6.1-terra</td><td>$1 · $5</td><td>"Visual reasoning, precise computer use". Reasoning can be off. The camera → tool loop.</td></tr>
+        <tr><td>gpt-6-luna</td><td>$0.10 · $0.50</td><td>Cheap yes/no checks, such as "is the cube in the gripper?"</td></tr>
+        <tr><td>gpt-realtime-2.1</td><td>audio $32 · $64</td><td>Speech-to-speech with tools, for talking to the arm. No native live video.</td></tr>
+      </tbody></table>
+      <p class="sub" style="margin:12px 0 0">Fast tier costs about 2×. A 640×480 frame is about 360 tokens. Also new: 12-hour prompt caching and background mode on the Responses API. Codex credits ($100 each) go on writing code, not on running the demo.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Cost of one agent step <span class="tag">log scale</span></h3>
+      <p class="sub" style="margin:0">One step = one frame + ~3k tokens in + ~200 out.</p>
+      <div class="bars" id="bars"></div>
+      <p class="sub" style="margin-top:12px">$100 buys about 25,000 Terra steps, but only 1,500–3,000 Astra steps. A one-day build won't run out of credit unless the inner loop runs on Astra.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="skydive"><div class="w">
+  <h2>Skydive is off the table; Freefall is a maybe</h2>
+  <p class="sub">Skydive is OpenAI's new live-video computer-use agent. Robotics people are already pointing it at camera feeds and arm-control windows, which is why it matters here.</p>
+  <div class="scroll"><table style="min-width:620px" class="panel">
+    <thead><tr><th></th><th>Skydive (OpenAI)</th><th>Freefall (open source)</th></tr></thead><tbody>
+      <tr><td><b>What</b></td><td>Streams live desktop video + voice to a GPT-6 model, then clicks and types. You can interrupt it mid-task.</td><td>Copies the idea. Sends only the changed screen frames to a fast model, with a bigger model planning. Runs as a local WebSocket server.</td></tr>
+      <tr><td><b>Access</b></td><td>ChatGPT Mac app, Pro / Business Premium only. <b>No API.</b></td><td>MIT licence, Mac DMG (Apple silicon, macOS 14+). Works with any provider: OpenAI, Realtime, local models.</td></tr>
+      <tr><td><b>Cost</b></td><td>Burns allowance fast: a Pro 100 plan lasts about 5 hours of use.</td><td>Only the model calls you choose. No GPU needed when the model is hosted.</td></tr>
+      <tr><td><b>Here</b></td><td><span class="tag">no</span> API credits can't call it, and it doesn't use RUA.</td><td><span class="tag ok">possible</span> Point it at the RUA viewer with <code>gpt-6.1-terra</code>. The timing is approximate, the app is unsigned, and it isn't the same as Skydive.</td></tr>
+    </tbody></table></div>
+  <p class="sub" style="margin-top:12px">The RUA repo also mentions "Skyfall", an external project where a computer-use agent drives the arm through the browser. That's the same pattern: whatever gets controlled through the screen, RUA should still be the layer that moves the robot.</p>
+</div></section>
+
+<section id="supabase"><div class="w">
+  <h2>Supabase should be the robot's nervous system, not a log table</h2>
+  <p class="sub">A Supabase engineer is on the panel. The credits ($25 per person) roughly cover one month of Pro. These are the newest features, ranked by how much they would show on stage.</p>
+  <div class="grid2">
+    <div class="panel">
+      <table class="stack"><thead><tr><th>Feature</th><th>New?</th><th>Robot use</th></tr></thead><tbody>
+        <tr class="hot"><td>Realtime binary broadcast</td><td>mid-2026</td><td>Stream camera frames and joint states to a browser. No media server needed.</td></tr>
+        <tr class="hot"><td>Realtime Replay</td><td>GA, last week</td><td><code>persist: true</code>. A judge's phone that joins late replays the agent's last 100 actions.</td></tr>
+        <tr class="hot"><td>App MCP server (Edge Function)</td><td>Oct 2026</td><td>The arm as MCP tools, with OAuth + RLS. ChatGPT itself could drive it.</td></tr>
+        <tr><td>Queues + Cron</td><td>older</td><td>One arm, many requesters: serialize the jobs.</td></tr>
+        <tr><td>pgvector</td><td>older</td><td>Episode memory: what worked last time.</td></tr>
+        <tr><td>CLI v3 + Connected Logs</td><td>last week</td><td>Trace one failed grasp end to end, live.</td></tr>
+        <tr><td>Storage (+ Versioning alpha)</td><td>last week</td><td>Episode frames and MCAP files.</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Limits that bite in one day</h3>
+      <table class="stack"><thead><tr><th>Limit</th><th>Free</th><th>Pro</th></tr></thead><tbody>
+        <tr><td>Realtime msgs/s</td><td>100</td><td>2,500</td></tr>
+        <tr><td>Broadcast payload</td><td>256 KB</td><td>3 MB</td></tr>
+        <tr><td>Edge fn CPU / wall</td><td>2 s / 150 s</td><td>2 s / 400 s</td></tr>
+        <tr><td>Image transforms</td><td>no</td><td>yes</td></tr>
+      </tbody></table>
+      <p class="sub" style="margin-top:10px">A broadcast to N viewers costs 1 + N messages. 10 fps to 3 viewers is about 40 msg/s, which fits on Free. Edge Functions can't hold an agent loop, so keep the loop on a laptop.</p>
+      <div class="gap"><b>What looks weak to a Supabase judge</b>A service-role key everywhere, no RLS, inserting rows and polling them.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="room"><div class="w">
+  <h2>The panel is mostly people who ship robots or models</h2>
+  <p class="sub">Grouped by affiliation. More judges are still to be announced.</p>
+  <div class="grid3" id="judges"></div>
+</div></section>
+
+<section id="todo"><div class="w">
+  <div class="grid2">
+    <div>
+      <h2>Before the day</h2>
+      <ul class="tight check">
+        <li>Build the RUA server and MuJoCo sim from source and run <code>agent_quickstart</code> in the sim</li>
+        <li>Pin <code>hebbian-rua</code> to the server version (currently 0.2.6)</li>
+        <li>Create a Supabase project, enable RLS, and send one Realtime broadcast end to end</li>
+        <li>Load OpenAI credits and check the org's rate-limit tier</li>
+        <li>Pack: second SO-101 if you have one, a phone tripod for an overhead camera, printed fiducial markers, props, a tablecloth in a plain colour</li>
+        <li>Agree on roles: arm and motion · agent and prompts · Supabase and UI · demo, video and posts</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ask the organisers</h2>
+      <table class="stack"><thead><tr><th>Question</th><th>Ask</th></tr></thead><tbody>
+        <tr><td>Can code be written before the day?</td><td>Discord</td></tr>
+        <tr><td>Are the arms pre-calibrated? Which cameras come with them? RUA Cloud or a local server?</td><td>Hebbian MTS</td></tr>
+        <tr><td>Any OpenAI model, or a required list? Rate-limit tier on the credits?</td><td>OpenAI staff</td></tr>
+        <tr><td>How are the top 5 picked, and are the criteria weighted?</td><td>Organisers</td></tr>
+        <tr><td>Is the wifi good enough for streaming camera frames?</td><td>Organisers</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div></section>
+
+<section id="mascot"><div class="w">
+  <h2>Mascot: Jibnip</h2>
+  <p class="sub">GPT-6.3 Astra generated eight concepts. Jibnip turns the SO-101 itself into the character: one big eye on the shoulder servo, and a cube it is very proud of picking up.</p>
+  <div class="mascots" id="mascots"></div>
+</div></section>
+</main>
+<footer class="w">Sources: the event page, the RUA repo (v0.2.6), OpenAI and Supabase docs and changelogs. Prices are standard tier, as of the week of the event.</footer>
+
+<script>
+{
+const steps=[["gpt-6-luna",0.0004,"$0.0004"],["gpt-6.1-terra",0.004,"$0.004"],["gpt-6.2-sol",0.008,"$0.008"],["gpt-6.3-astra",0.045,"$0.03–0.06"]];
+const lo=Math.log10(0.0001),hi=Math.log10(0.1);
+document.getElementById("bars").innerHTML=steps.map(([m,v,l])=>`<div class="bar${m.includes("astra")?" a":""}"><span>${m}</span><i style="width:${((Math.log10(v)-lo)/(hi-lo)*100).toFixed(1)}%"></i><span>${l}</span></div>`).join("");
+const judges=[["Hebbian Robotics","2 × Member of Technical Staff","Built the SDK. They'll know if you used it properly, or wrapped around it."],["OpenAI","Engineer · Forward Deployed Engineer · GTM (Deployment Co.)","The model doing real reasoning, not just a JSON router."],["Supabase","Software Engineer","Realtime, RLS, MCP: the platform used for what it's good at."],["Praxis Robotics","CEO · COO","Reliability and what it would take to deploy."],["Daqstra","CEO · CTO","The data and engineering behind the demo."],["Neuromorphic","CTO · COO","Efficiency, and anything novel about perception or control."],["Microsoft AI","Member of Technical Staff","Agent design and the X factor."]];
+document.getElementById("judges").innerHTML=judges.map(([o,r,c])=>`<div class="panel"><b style="font-size:17px">${o}</b><div style="color:var(--mute);font-size:14px;margin:2px 0 8px">${r}</div><div style="font-size:15px">${c}</div></div>`).join("");
+const m=[["Jibnip","A tiny arm that treats picking up a cube as a major scientific achievement. “I think, therefore I pick.”",1],["Hexcuse","A deadpan perfectionist with six degrees of freedom. “That was within tolerance.”"],["Grabbage","A chaotic crab with two oversized grippers. “If it fits, it ships.”"],["Toolip","A tulip whose stem bends like an arm and whose petals open into a gripper. “Give me a goal and watch me grow.”"],["Servoise","A tortoise with a servo shell that always plans first. “Slow is smooth. Smooth is reproducible.”"],["Plannibal","An overthinking brain with a 47-step checklist. “Step 1 of 47: approach the cube.”"],["Bonklet","Learns physics by collision, and wears a helmet. “Every collision is a learning opportunity.”"],["Logmoth","Drawn to blinking status LEDs. “I saw the logs. I have concerns.”"]];
+document.getElementById("mascots").innerHTML=m.map(([n,d,p])=>`<div class="${p?"pick":""}"><b>${n}${p?' <span class="tag">picked</span>':""}</b>${d}</div>`).join("");
+}
+</script>
+</body>
+</html>

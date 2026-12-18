@@ -5,11 +5,11 @@ Source: event page (Luma), read on the day the repo was created.
 
 ## Format
 
-- One-day build. Relative timeline (T0 = hacking starts):
-  - T0 → T+~6.5h: hacking (lunch inside this window)
-  - **T+~6.5h: hard-stop submission.** Late or malformed submissions "may be voided".
-  - +1h: live finals. Top 5 teams pitch on stage.
-  - +1h: winners.
+- One-day build. Relative timeline:
+  - Doors → hard stop: **~8 h**. Take off check-in and the rules briefing, and lunch falls inside, so expect **~7 h of real build time**. The page doesn't give the exact kickoff.
+  - **Hard-stop submission.** Late or malformed submissions "may be voided".
+  - +1 h: live finals. The top 5 teams pitch on stage.
+  - +1 h: winners announced.
 - Teams of **exactly 4**. Solo and remote not allowed.
 - ~80 builders.
 - Each team gets **one SO-101 robot arm**. You may bring extra SO-101s, props, tools and equipment.

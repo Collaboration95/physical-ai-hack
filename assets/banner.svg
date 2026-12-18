@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 200" width="768" height="200" role="img" aria-label="Jibnip, a yellow robot arm with one big eye, picks up a teal cube and places it on a target pad.">
+  <title>Jibnip picks and places a cube</title>
+  <defs>
+    <linearGradient id="yelV" x1="0" x2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".45" stop-color="#ffcf3f"/><stop offset="1" stop-color="#f0a91c"/></linearGradient>
+    <linearGradient id="yelH" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".45" stop-color="#ffcf3f"/><stop offset="1" stop-color="#f0a91c"/></linearGradient>
+    <linearGradient id="cube" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8cf3e4"/><stop offset=".35" stop-color="#22d3bb"/><stop offset="1" stop-color="#139e8c"/></linearGradient>
+    <linearGradient id="base" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7b8ca3"/><stop offset="1" stop-color="#3c4a5e"/></linearGradient>
+    <radialGradient id="eye" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecf5"/></radialGradient>
+    <filter id="halo" x="-10%" y="-10%" width="120%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/>
+      <feFlood flood-color="#ffffff" flood-opacity=".9"/>
+      <feComposite in2="d" operator="in" result="o"/>
+      <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#halo)">
+    <!-- ground shadow + target pad -->
+    <ellipse cx="322" cy="179" rx="58" ry="5" fill="#1b2436" opacity=".18"/>
+    <g transform="translate(474 148)">
+      <rect x="-24" y="0" width="48" height="30" rx="5" fill="url(#base)" stroke="#1b2436" stroke-width="2.5"/>
+      <rect x="-18" y="-3" width="36" height="6" rx="3" fill="#22d3bb" stroke="#1b2436" stroke-width="2"/>
+      <path d="M-14 10 l6 6 M-2 10 l6 6 M10 10 l4 4" stroke="#8796ad" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(414.00 166.00)"><animate attributeName="opacity" values="1;0;1;1" keyTimes="0.000;0.350;0.985;1.000" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+      <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="url(#cube)" stroke="#1b2436" stroke-width="2.5"/>
+      <path d="M-7.0 -8.0 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="0" y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="800" font-size="13" fill="#1b2436" opacity=".55">AI</text>
+    </g>
+    <g transform="translate(474.00 136.00)"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.710;0.985;1.000" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+      <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="url(#cube)" stroke="#1b2436" stroke-width="2.5"/>
+      <path d="M-7.0 -8.0 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="0" y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="800" font-size="13" fill="#1b2436" opacity=".55">AI</text>
+    </g>
+
+    <!-- sparkle on drop -->
+    <g transform="translate(474 136.0)" stroke="#f0a91c" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.720;0.830;1.000" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+      <path d="M-21 -5 l-8 -4 M-22 4 l-9 2 M21 -5 l8 -4 M22 4 l9 2"/>
+    </g>
+
+    <!-- base -->
+    <g transform="translate(322 178)">
+      <rect x="-52" y="-12" width="104" height="12" rx="4" fill="url(#base)" stroke="#1b2436" stroke-width="2.5"/>
+      <circle cx="-40" cy="-6" r="2" fill="#3c4a5e"/><circle cx="40" cy="-6" r="2" fill="#3c4a5e"/>
+      <path d="M-34 -12 q0 -30 34 -34 q34 4 34 34 z" fill="url(#yelV)" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M-24 -18 q2 -18 18 -22" stroke="#ffe58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- cable -->
+      <path d="M30 -16 q30 4 22 -40" stroke="#2b3446" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+    </g>
+
+    <!-- arm chain -->
+    <g transform="translate(322 132)">
+      <g><animateTransform attributeName="transform" type="rotate" values="-10.00;-10.00;1.50;17.30;17.30;-5.10;38.30;41.50;41.50;34.90;-10.00;-10.00" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+        <rect x="-13.0" y="-90" width="26" height="96" rx="13.0" fill="url(#yelV)" stroke="#1b2436" stroke-width="2.5"/><path d="M-8.0 -76 V-8" stroke="#ffe58a" stroke-width="3" stroke-linecap="round" opacity=".9"/><rect x="-4" y="-57" width="8" height="30" rx="4" fill="#f0a91c" opacity=".55"/>
+        <g transform="translate(0 -84)">
+          <g><animateTransform attributeName="transform" type="rotate" values="14.00;14.00;24.59;30.61;30.61;25.99;-40.64;-25.89;-25.89;-35.53;14.00;14.00" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+            <rect x="-6" y="-13.0" width="112" height="26" rx="13.0" fill="url(#yelH)" stroke="#1b2436" stroke-width="2.5"/><path d="M8 -8.0 H92" stroke="#ffe58a" stroke-width="3" stroke-linecap="round" opacity=".9"/><rect x="32" y="-4" width="36" height="8" rx="4" fill="#f0a91c" opacity=".55"/>
+            <g transform="translate(100 0)">
+              <g><animateTransform attributeName="transform" type="rotate" values="-4.00;-4.00;-26.09;-47.91;-47.91;-20.89;2.34;-15.61;-15.61;0.63;-4.00;-4.00" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+                <rect x="-15" y="-4" width="30" height="22" rx="6" fill="url(#yelH)" stroke="#1b2436" stroke-width="2.5"/>
+                <rect x="-20" y="14" width="40" height="8" rx="3" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
+                <g transform="translate(0.00 40.00)"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.350;0.710;1.000" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+      <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="url(#cube)" stroke="#1b2436" stroke-width="2.5"/>
+      <path d="M-7.0 -8.0 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="0" y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="800" font-size="13" fill="#1b2436" opacity=".55">AI</text>
+    </g>
+                <g><animateTransform attributeName="transform" type="translate" values="-19.00 0;-19.00 0;-19.00 0;-19.00 0;-13.00 0;-13.00 0;-13.00 0;-13.00 0;-19.00 0;-19.00 0;-19.00 0;-19.00 0" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+        <path d="M-7 18 h7 v30 q0 6 3 6 h-1 q-3 0 -3 -6 z" transform="translate(0 0)" fill="#2b3446" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M-5 24 v20" stroke="#4b5871" stroke-width="2" stroke-linecap="round"/>
+      </g>
+                <g><animateTransform attributeName="transform" type="translate" values="19.00 0;19.00 0;19.00 0;19.00 0;13.00 0;13.00 0;13.00 0;13.00 0;19.00 0;19.00 0;19.00 0;19.00 0" keyTimes="0.000;0.100;0.220;0.300;0.350;0.450;0.580;0.660;0.710;0.800;0.920;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="9s" repeatCount="indefinite"/>
+        <path d="M0 18 h7 v30 q0 6 -3 6 h-1 q-3 0 -3 -6 z" transform="translate(0 0)" fill="#2b3446" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M5 24 v20" stroke="#4b5871" stroke-width="2" stroke-linecap="round"/>
+      </g>
+              </g>
+              <circle r="11" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/><circle r="6.050000000000001" fill="#3a465c"/><circle cx="4.2" cy="4.3" r="1.4" fill="#11161f"/><circle cx="-4.5" cy="4.1" r="1.4" fill="#11161f"/><circle cx="-4.4" cy="-4.2" r="1.4" fill="#11161f"/><circle cx="4.3" cy="-4.3" r="1.4" fill="#11161f"/><circle r="2.6" fill="#8796ad"/>
+            </g>
+          </g>
+          <circle r="12" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/><circle r="6.6000000000000005" fill="#3a465c"/><circle cx="4.6" cy="4.7" r="1.4" fill="#11161f"/><circle cx="-4.9" cy="4.5" r="1.4" fill="#11161f"/><circle cx="-4.8" cy="-4.5" r="1.4" fill="#11161f"/><circle cx="4.7" cy="-4.7" r="1.4" fill="#11161f"/><circle r="2.6" fill="#8796ad"/>
+        </g>
+      </g>
+      <!-- shoulder servo is the eye -->
+      <circle r="19" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
+      <circle r="15" fill="url(#eye)" stroke="#1b2436" stroke-width="1.5"/>
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;3.5 2.5;3.5 2.5;5 0;5 0;0 0;0 0" keyTimes="0;0.12;0.2;0.42;0.55;0.75;0.85;1" dur="9s" repeatCount="indefinite"/>
+        <circle r="7.5" fill="#1b2436"/><circle cx="2.6" cy="-2.8" r="2.4" fill="#fff"/>
+      </g>
+      <g><animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1;1 0;1 0;1 1;1 0;1 0" keyTimes="0;0.08;0.095;0.11;0.88;0.895;0.91;1" dur="9s" repeatCount="indefinite"/>
+        <circle r="15.5" fill="#2b3446"/>
+        <path d="M-13 0 q13 5 26 0" stroke="#8796ad" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>
