@@ -76,6 +76,8 @@ QUIPS = [
     ["I saw the logs.", "I have concerns."],
 ]
 TALK_FROM, TALK_TO = T_DROP + 0.03, 0.975   # within each cycle
+# Start the timeline mid-cycle so the first quip is already on screen when the README loads.
+BEGIN = f"-{TALK_FROM * CYCLE_S + 0.2:.2f}s"
 
 INK = "#1b2436"
 YEL, YEL_D, YEL_L = "#ffcf3f", "#f0a91c", "#ffe58a"
@@ -105,7 +107,7 @@ def rot(idx):
         return f' transform="rotate({interp(STATIC_T, idx):.2f})"', ""
     vals = ";".join(f"{P[p][idx]:.2f}" for _, p, _ in TL)
     return "", (f'<animateTransform attributeName="transform" type="rotate" values="{vals}" '
-                f'keyTimes="{KT}" calcMode="spline" keySplines="{SPL}" dur="{DUR}" repeatCount="indefinite"/>')
+                f'keyTimes="{KT}" calcMode="spline" keySplines="{SPL}" dur="{DUR}" begin="{BEGIN}" repeatCount="indefinite"/>')
 
 
 def jaw(sign):
@@ -113,7 +115,7 @@ def jaw(sign):
         return f' transform="translate({sign * interp(STATIC_T, 3):.2f} 0)"', ""
     vals = ";".join(f"{sign * j:.2f} 0" for _, _, j in TL)
     return "", (f'<animateTransform attributeName="transform" type="translate" values="{vals}" '
-                f'keyTimes="{KT}" calcMode="spline" keySplines="{SPL}" dur="{DUR}" repeatCount="indefinite"/>')
+                f'keyTimes="{KT}" calcMode="spline" keySplines="{SPL}" dur="{DUR}" begin="{BEGIN}" repeatCount="indefinite"/>')
 
 
 def vis(on_ranges):
@@ -123,7 +125,7 @@ def vis(on_ranges):
     pts = sorted({0.0, 1.0, *[min(x, 1.0) for r in on_ranges for x in r]})
     vals = ["1" if any(a <= p < b for a, b in on_ranges) else "0" for p in pts]
     return "", (f'<animate attributeName="opacity" values="{";".join(vals)}" keyTimes="{";".join(f"{p:.3f}" for p in pts)}" '
-                f'calcMode="discrete" dur="{DUR}" repeatCount="indefinite"/>')
+                f'calcMode="discrete" dur="{DUR}" begin="{BEGIN}" repeatCount="indefinite"/>')
 
 
 def cube(cx, cy, extra=""):
@@ -176,9 +178,9 @@ if STATIC_T is None:
     look = (f'<animateTransform attributeName="transform" type="translate" '
             f'values="0 0;0 0;3.5 2.5;3.5 2.5;5 0;5 0;-5 -3;-5 -3;0 0" '
             f'keyTimes="0;0.08;0.15;0.30;0.40;0.52;0.58;0.94;1" '
-            f'dur="{DUR}" repeatCount="indefinite"/>')
+            f'dur="{DUR}" begin="{BEGIN}" repeatCount="indefinite"/>')
     blink = (f'<animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1;1 0;1 0;1 1;1 0;1 0" '
-             f'keyTimes="0;0.06;0.07;0.08;0.85;0.86;0.87;1" dur="{DUR}" repeatCount="indefinite"/>')
+             f'keyTimes="0;0.06;0.07;0.08;0.85;0.86;0.87;1" dur="{DUR}" begin="{BEGIN}" repeatCount="indefinite"/>')
     look_tr = blink_tr = ""
 else:
     look, blink = "", ""
@@ -204,7 +206,7 @@ def bubbles():
             vals = [0, 0, 1, 1, 0, 0]
             op = ' opacity="0"'
             anim = (f'<animate attributeName="opacity" values="{";".join(map(str, vals))}" '
-                    f'keyTimes="{";".join(f"{k:.5f}" for k in kt)}" dur="{total}" repeatCount="indefinite"/>')
+                    f'keyTimes="{";".join(f"{k:.5f}" for k in kt)}" dur="{total}" begin="{BEGIN}" repeatCount="indefinite"/>')
         out.append(f'''<g{op}>{anim}
       <path d="M56 {y0} H260 Q276 {y0} 276 {y0 + 16} V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V{y0 + 16} Q40 {y0} 56 {y0} Z" fill="#ffffff" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="{INK}">{txt}</g>

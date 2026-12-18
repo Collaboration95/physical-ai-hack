@@ -23,52 +23,52 @@
       <path d="M-14 10 l6 6 M-2 10 l6 6 M10 10 l4 4" stroke="#8796ad" stroke-width="2" stroke-linecap="round"/>
     </g>
 
-    <g transform="translate(414.00 166.00)"><animate attributeName="opacity" values="1;0;1;1" keyTimes="0.000;0.252;0.985;1.000" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+    <g transform="translate(414.00 166.00)"><animate attributeName="opacity" values="1;0;1;1" keyTimes="0.000;0.252;0.985;1.000" calcMode="discrete" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
       <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="url(#cube)" stroke="#1b2436" stroke-width="2.5"/>
       <path d="M-7.0 -8.0 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/>
       <text x="0" y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="800" font-size="13" fill="#1b2436" opacity=".55">AI</text>
     </g>
-    <g transform="translate(474.00 136.00)"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.511;0.985;1.000" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+    <g transform="translate(474.00 136.00)"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.511;0.985;1.000" calcMode="discrete" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
       <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="url(#cube)" stroke="#1b2436" stroke-width="2.5"/>
       <path d="M-7.0 -8.0 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/>
       <text x="0" y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="800" font-size="13" fill="#1b2436" opacity=".55">AI</text>
     </g>
 
     <!-- sparkle on drop -->
-    <g transform="translate(474 136.0)" stroke="#f0a91c" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.521;0.631;1.000" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+    <g transform="translate(474 136.0)" stroke="#f0a91c" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.521;0.631;1.000" calcMode="discrete" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
       <path d="M-21 -5 l-8 -4 M-22 4 l-9 2 M21 -5 l8 -4 M22 4 l9 2"/>
     </g>
 
     <!-- speech bubbles: one quip per cycle -->
-    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.06765;0.06921;0.12031;0.12187;1.00000" dur="96s" repeatCount="indefinite"/>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.06765;0.06921;0.12031;0.12187;1.00000" dur="96s" begin="-6.69s" repeatCount="indefinite"/>
       <path d="M56 60 H260 Q276 60 276 76 V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V76 Q40 60 56 60 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="158" y="90" text-anchor="middle">I think, therefore I pick.</text></g>
     </g>
-    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.19265;0.19421;0.24531;0.24688;1.00000" dur="96s" repeatCount="indefinite"/>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.19265;0.19421;0.24531;0.24688;1.00000" dur="96s" begin="-6.69s" repeatCount="indefinite"/>
       <path d="M56 60 H260 Q276 60 276 76 V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V76 Q40 60 56 60 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="158" y="90" text-anchor="middle">That was within tolerance.</text></g>
     </g>
-    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.31765;0.31921;0.37031;0.37188;1.00000" dur="96s" repeatCount="indefinite"/>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.31765;0.31921;0.37031;0.37188;1.00000" dur="96s" begin="-6.69s" repeatCount="indefinite"/>
       <path d="M56 60 H260 Q276 60 276 76 V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V76 Q40 60 56 60 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="158" y="90" text-anchor="middle">If it fits, it ships.</text></g>
     </g>
-    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.44265;0.44421;0.49531;0.49688;1.00000" dur="96s" repeatCount="indefinite"/>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.44265;0.44421;0.49531;0.49688;1.00000" dur="96s" begin="-6.69s" repeatCount="indefinite"/>
       <path d="M56 38 H260 Q276 38 276 54 V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V54 Q40 38 56 38 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="158" y="68" text-anchor="middle">Give me a goal and</text><text x="158" y="90" text-anchor="middle">watch me grow.</text></g>
     </g>
-    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.56765;0.56921;0.62031;0.62187;1.00000" dur="96s" repeatCount="indefinite"/>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.56765;0.56921;0.62031;0.62187;1.00000" dur="96s" begin="-6.69s" repeatCount="indefinite"/>
       <path d="M56 38 H260 Q276 38 276 54 V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V54 Q40 38 56 38 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="158" y="68" text-anchor="middle">Slow is smooth.</text><text x="158" y="90" text-anchor="middle">Smooth is reproducible.</text></g>
     </g>
-    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.69265;0.69421;0.74531;0.74687;1.00000" dur="96s" repeatCount="indefinite"/>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.69265;0.69421;0.74531;0.74687;1.00000" dur="96s" begin="-6.69s" repeatCount="indefinite"/>
       <path d="M56 38 H260 Q276 38 276 54 V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V54 Q40 38 56 38 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="158" y="68" text-anchor="middle">Step 1 of 47:</text><text x="158" y="90" text-anchor="middle">approach the cube.</text></g>
     </g>
-    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.81765;0.81921;0.87031;0.87187;1.00000" dur="96s" repeatCount="indefinite"/>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.81765;0.81921;0.87031;0.87187;1.00000" dur="96s" begin="-6.69s" repeatCount="indefinite"/>
       <path d="M56 38 H260 Q276 38 276 54 V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V54 Q40 38 56 38 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="158" y="68" text-anchor="middle">Every collision is a</text><text x="158" y="90" text-anchor="middle">learning opportunity.</text></g>
     </g>
-    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.94265;0.94421;0.99531;0.99687;1.00000" dur="96s" repeatCount="indefinite"/>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.94265;0.94421;0.99531;0.99687;1.00000" dur="96s" begin="-6.69s" repeatCount="indefinite"/>
       <path d="M56 38 H260 Q276 38 276 54 V88 Q276 104 260 104 H258 L300 122 L236 104 H56 Q40 104 40 88 V54 Q40 38 56 38 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="158" y="68" text-anchor="middle">I saw the logs.</text><text x="158" y="90" text-anchor="middle">I have concerns.</text></g>
     </g>
@@ -85,25 +85,25 @@
 
     <!-- arm chain -->
     <g transform="translate(322 132)">
-      <g><animateTransform attributeName="transform" type="rotate" values="-10.00;-10.00;1.50;17.30;17.30;-5.10;38.30;41.50;41.50;34.90;-10.00;-10.00" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" repeatCount="indefinite"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="-10.00;-10.00;1.50;17.30;17.30;-5.10;38.30;41.50;41.50;34.90;-10.00;-10.00" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
         <rect x="-13.0" y="-90" width="26" height="96" rx="13.0" fill="url(#yelV)" stroke="#1b2436" stroke-width="2.5"/><path d="M-8.0 -76 V-8" stroke="#ffe58a" stroke-width="3" stroke-linecap="round" opacity=".9"/><rect x="-4" y="-57" width="8" height="30" rx="4" fill="#f0a91c" opacity=".55"/>
         <g transform="translate(0 -84)">
-          <g><animateTransform attributeName="transform" type="rotate" values="14.00;14.00;24.59;30.61;30.61;25.99;-40.64;-25.89;-25.89;-35.53;14.00;14.00" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" repeatCount="indefinite"/>
+          <g><animateTransform attributeName="transform" type="rotate" values="14.00;14.00;24.59;30.61;30.61;25.99;-40.64;-25.89;-25.89;-35.53;14.00;14.00" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
             <rect x="-6" y="-13.0" width="112" height="26" rx="13.0" fill="url(#yelH)" stroke="#1b2436" stroke-width="2.5"/><path d="M8 -8.0 H92" stroke="#ffe58a" stroke-width="3" stroke-linecap="round" opacity=".9"/><rect x="32" y="-4" width="36" height="8" rx="4" fill="#f0a91c" opacity=".55"/>
             <g transform="translate(100 0)">
-              <g><animateTransform attributeName="transform" type="rotate" values="-4.00;-4.00;-26.09;-47.91;-47.91;-20.89;2.34;-15.61;-15.61;0.63;-4.00;-4.00" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" repeatCount="indefinite"/>
+              <g><animateTransform attributeName="transform" type="rotate" values="-4.00;-4.00;-26.09;-47.91;-47.91;-20.89;2.34;-15.61;-15.61;0.63;-4.00;-4.00" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
                 <rect x="-15" y="-4" width="30" height="22" rx="6" fill="url(#yelH)" stroke="#1b2436" stroke-width="2.5"/>
                 <rect x="-20" y="14" width="40" height="8" rx="3" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
-                <g transform="translate(0.00 40.00)"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.252;0.511;1.000" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+                <g transform="translate(0.00 40.00)"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.252;0.511;1.000" calcMode="discrete" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
       <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="url(#cube)" stroke="#1b2436" stroke-width="2.5"/>
       <path d="M-7.0 -8.0 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/>
       <text x="0" y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="800" font-size="13" fill="#1b2436" opacity=".55">AI</text>
     </g>
-                <g><animateTransform attributeName="transform" type="translate" values="-19.00 0;-19.00 0;-19.00 0;-19.00 0;-13.00 0;-13.00 0;-13.00 0;-13.00 0;-19.00 0;-19.00 0;-19.00 0;-19.00 0" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" repeatCount="indefinite"/>
+                <g><animateTransform attributeName="transform" type="translate" values="-19.00 0;-19.00 0;-19.00 0;-19.00 0;-13.00 0;-13.00 0;-13.00 0;-13.00 0;-19.00 0;-19.00 0;-19.00 0;-19.00 0" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
         <path d="M-7 18 h7 v30 q0 6 3 6 h-1 q-3 0 -3 -6 z" transform="translate(0 0)" fill="#2b3446" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M-5 24 v20" stroke="#4b5871" stroke-width="2" stroke-linecap="round"/>
       </g>
-                <g><animateTransform attributeName="transform" type="translate" values="19.00 0;19.00 0;19.00 0;19.00 0;13.00 0;13.00 0;13.00 0;13.00 0;19.00 0;19.00 0;19.00 0;19.00 0" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" repeatCount="indefinite"/>
+                <g><animateTransform attributeName="transform" type="translate" values="19.00 0;19.00 0;19.00 0;19.00 0;13.00 0;13.00 0;13.00 0;13.00 0;19.00 0;19.00 0;19.00 0;19.00 0" keyTimes="0.000;0.072;0.158;0.216;0.252;0.324;0.418;0.475;0.511;0.576;0.662;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
         <path d="M0 18 h7 v30 q0 6 -3 6 h-1 q-3 0 -3 -6 z" transform="translate(0 0)" fill="#2b3446" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M5 24 v20" stroke="#4b5871" stroke-width="2" stroke-linecap="round"/>
       </g>
@@ -117,10 +117,10 @@
       <!-- shoulder servo is the eye -->
       <circle r="19" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
       <circle r="15" fill="url(#eye)" stroke="#1b2436" stroke-width="1.5"/>
-      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;3.5 2.5;3.5 2.5;5 0;5 0;-5 -3;-5 -3;0 0" keyTimes="0;0.08;0.15;0.30;0.40;0.52;0.58;0.94;1" dur="12s" repeatCount="indefinite"/>
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;3.5 2.5;3.5 2.5;5 0;5 0;-5 -3;-5 -3;0 0" keyTimes="0;0.08;0.15;0.30;0.40;0.52;0.58;0.94;1" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
         <circle r="7.5" fill="#1b2436"/><circle cx="2.6" cy="-2.8" r="2.4" fill="#fff"/>
       </g>
-      <g><animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1;1 0;1 0;1 1;1 0;1 0" keyTimes="0;0.06;0.07;0.08;0.85;0.86;0.87;1" dur="12s" repeatCount="indefinite"/>
+      <g><animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1;1 0;1 0;1 1;1 0;1 0" keyTimes="0;0.06;0.07;0.08;0.85;0.86;0.87;1" dur="12s" begin="-6.69s" repeatCount="indefinite"/>
         <circle r="15.5" fill="#2b3446"/>
         <path d="M-13 0 q13 5 26 0" stroke="#8796ad" stroke-width="2" fill="none" stroke-linecap="round"/>
       </g>
