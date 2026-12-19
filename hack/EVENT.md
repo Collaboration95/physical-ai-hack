@@ -1,7 +1,6 @@
 # EVENT
 
-Facts only, copied from the event page. Judgement lives in [VIBE.md](VIBE.md).
-Source: event page (Luma), read on the day the repo was created.
+Facts from the event page. Judgement lives in [VIBE.md](VIBE.md).
 
 ## Format
 
@@ -19,8 +18,7 @@ Source: event page (Luma), read on the day the repo was created.
 - Use **Hebbian's RUA SDK** (Robot Use Agents): <https://github.com/Hebbian-Robotics/rua>
 - Use **OpenAI models**.
 - Event brief, closing line: "Surprise us."
-
-> Computer Use Agents let AI operate software. Robot Use Agents extend that to robots: you give an AI agent a goal and it controls a robot with a set of tools.
+- Robot Use Agents: give an AI agent a goal and it controls a robot through a set of tools.
 
 ## Required deliverables (at the hard stop)
 
@@ -53,7 +51,7 @@ No weights given.
 | 3rd | $2,000 | $250 | 6 months |
 | Other finalists | – | – | 3 months |
 
-No separate "best use of" track is listed.
+One track, no "best use of" prizes.
 
 ## Per-participant credits
 

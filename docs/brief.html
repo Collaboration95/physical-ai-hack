@@ -57,22 +57,12 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:4px 0}
 figure{margin:20px 0 0}
 figcaption{color:var(--mute);font-size:14px;margin-top:8px}
 svg.d{width:100%;height:auto;display:block;color:var(--ink)}
-.bars{display:grid;gap:8px;margin-top:12px}
-.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 130px;gap:10px;align-items:center;font-size:14px}
-.bar i{display:block;height:20px;background:var(--ink);border-radius:3px}
-.bar.a i{background:var(--acc)}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--accbg);color:var(--acc);vertical-align:2px}
 .tag.ok{background:transparent;border:1px solid var(--ok);color:var(--ok)}
 .check li{list-style:none;margin:6px 0 6px -20px}
 .check li::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px;margin-right:10px;vertical-align:-2px}
-.mascots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.mascots div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
-.mascots b{display:block}
-.mascots .pick{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
-.bar{grid-template-columns:84px minmax(0,1fr) 96px}.tl div{padding:0 6px;font-size:12px}.tl small{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -228,7 +218,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
 </header>
 
 <nav><div class="w scroll">
-  <a href="#ask">The ask</a><a href="#loop">The loop</a><a href="#rua">RUA SDK</a><a href="#openai">OpenAI</a><a href="#skydive">Skydive vs Freefall</a><a href="#supabase">Supabase</a><a href="#room">The panel</a><a href="#todo">Before the day</a><a href="#mascot">Mascot</a>
+  <a href="#ask">The ask</a><a href="#loop">The loop</a><a href="#rua">RUA SDK</a><a href="#supabase">Supabase</a><a href="#room">The panel</a><a href="#todo">Before the day</a>
 </div></nav>
 
 <main>
@@ -266,8 +256,8 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
       <!-- you build -->
       <rect x="10" y="40" width="220" height="150" rx="10" fill="#ffcf3f" stroke="currentColor" stroke-width="1.5"/>
       <text x="24" y="66" font-weight="800" font-size="15" fill="#111">Your agent loop</text>
-      <text x="24" y="90" fill="#111">fast act: gpt-6.1-terra</text>
-      <text x="24" y="110" fill="#111">plan / check: gpt-6.3-astra</text>
+      <text x="24" y="90" fill="#111">OpenAI models</text>
+      <text x="24" y="110" fill="#111">(Responses / Realtime)</text>
       <text x="24" y="130" fill="#111">+ your own tools</text>
       <text x="24" y="150" fill="#111">(Python / TS SDK, or MCP)</text>
       <text x="24" y="176" fill="#111" font-size="12">Responses API</text>
@@ -355,42 +345,6 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
   <p class="sub" style="margin-top:16px">Example apps in the repo: <code>hello_robot</code>, <code>agent_quickstart</code>, the TS agent and viewer, <code>inspect-blocks</code> (answers yes/no by nodding or shaking), <code>image-qa</code> (web search answered with a gesture), and the MuJoCo sim. These show the baseline every team starts from.</p>
 </div></section>
 
-<section id="openai"><div class="w">
-  <h2>Use the cheap model for the loop and Astra to think</h2>
-  <p class="sub">$100 of API credit per person, $400 per team. The four GPT-6 models all take images, call tools and have a 1M context.</p>
-  <div class="grid2">
-    <div class="panel">
-      <table class="stack"><thead><tr><th>Model</th><th>$/1M in · out</th><th>Role here</th></tr></thead><tbody>
-        <tr class="hot"><td>gpt-6.3-astra</td><td>$8 · $40</td><td>Planning, spatial reasoning, judging success. Only Astra has <code>video_read</code> and persistent reasoning. It's RUA's default model.</td></tr>
-        <tr><td>gpt-6.2-sol</td><td>$2 · $10</td><td>A planner you can afford to call often.</td></tr>
-        <tr class="hot"><td>gpt-6.1-terra</td><td>$1 · $5</td><td>"Visual reasoning, precise computer use". Reasoning can be off. The camera → tool loop.</td></tr>
-        <tr><td>gpt-6-luna</td><td>$0.10 · $0.50</td><td>Cheap yes/no checks, such as "is the cube in the gripper?"</td></tr>
-        <tr><td>gpt-realtime-2.1</td><td>audio $32 · $64</td><td>Speech-to-speech with tools, for talking to the arm. No native live video.</td></tr>
-      </tbody></table>
-      <p class="sub" style="margin:12px 0 0">Fast tier costs about 2×. A 640×480 frame is about 360 tokens. Also new: 12-hour prompt caching and background mode on the Responses API. Codex credits ($100 each) go on writing code, not on running the demo.</p>
-    </div>
-    <div>
-      <h3 style="margin-top:0">Cost of one agent step <span class="tag">log scale</span></h3>
-      <p class="sub" style="margin:0">One step = one frame + ~3k tokens in + ~200 out.</p>
-      <div class="bars" id="bars"></div>
-      <p class="sub" style="margin-top:12px">$100 buys about 25,000 Terra steps, but only 1,500–3,000 Astra steps. A one-day build won't run out of credit unless the inner loop runs on Astra.</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="skydive"><div class="w">
-  <h2>Skydive is off the table; Freefall is a maybe</h2>
-  <p class="sub">Skydive is OpenAI's new live-video computer-use agent. Robotics people are already pointing it at camera feeds and arm-control windows, which is why it matters here.</p>
-  <div class="scroll"><table style="min-width:620px" class="panel">
-    <thead><tr><th></th><th>Skydive (OpenAI)</th><th>Freefall (open source)</th></tr></thead><tbody>
-      <tr><td><b>What</b></td><td>Streams live desktop video + voice to a GPT-6 model, then clicks and types. You can interrupt it mid-task.</td><td>Copies the idea. Sends only the changed screen frames to a fast model, with a bigger model planning. Runs as a local WebSocket server.</td></tr>
-      <tr><td><b>Access</b></td><td>ChatGPT Mac app, Pro / Business Premium only. <b>No API.</b></td><td>MIT licence, Mac DMG (Apple silicon, macOS 14+). Works with any provider: OpenAI, Realtime, local models.</td></tr>
-      <tr><td><b>Cost</b></td><td>Burns allowance fast: a Pro 100 plan lasts about 5 hours of use.</td><td>Only the model calls you choose. No GPU needed when the model is hosted.</td></tr>
-      <tr><td><b>Here</b></td><td><span class="tag">no</span> API credits can't call it, and it doesn't use RUA.</td><td><span class="tag ok">possible</span> Point it at the RUA viewer with <code>gpt-6.1-terra</code>. The timing is approximate, the app is unsigned, and it isn't the same as Skydive.</td></tr>
-    </tbody></table></div>
-  <p class="sub" style="margin-top:12px">The RUA repo also mentions "Skyfall", an external project where a computer-use agent drives the arm through the browser. That's the same pattern: whatever gets controlled through the screen, RUA should still be the layer that moves the robot.</p>
-</div></section>
-
 <section id="supabase"><div class="w">
   <h2>Supabase should be the robot's nervous system, not a log table</h2>
   <p class="sub">A Supabase engineer is on the panel. The credits ($25 per person) roughly cover one month of Pro. These are the newest features, ranked by how much they would show on stage.</p>
@@ -452,23 +406,13 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
   </div>
 </div></section>
 
-<section id="mascot"><div class="w">
-  <h2>Mascot: Jibnip</h2>
-  <p class="sub">GPT-6.3 Astra generated eight concepts. Jibnip turns the SO-101 itself into the character: one big eye on the shoulder servo, and a cube it is very proud of picking up.</p>
-  <div class="mascots" id="mascots"></div>
-</div></section>
 </main>
-<footer class="w">Sources: the event page, the RUA repo (v0.2.6), OpenAI and Supabase docs and changelogs. Prices are standard tier, as of the week of the event.</footer>
+<footer class="w">Sources: the event page, the RUA repo (v0.2.6), OpenAI and Supabase docs and changelogs.</footer>
 
 <script>
 {
-const steps=[["gpt-6-luna",0.0004,"$0.0004"],["gpt-6.1-terra",0.004,"$0.004"],["gpt-6.2-sol",0.008,"$0.008"],["gpt-6.3-astra",0.045,"$0.03–0.06"]];
-const lo=Math.log10(0.0001),hi=Math.log10(0.1);
-document.getElementById("bars").innerHTML=steps.map(([m,v,l])=>`<div class="bar${m.includes("astra")?" a":""}"><span>${m}</span><i style="width:${((Math.log10(v)-lo)/(hi-lo)*100).toFixed(1)}%"></i><span>${l}</span></div>`).join("");
 const judges=[["Hebbian Robotics","2 × Member of Technical Staff","Built the SDK. They'll know if you used it properly, or wrapped around it."],["OpenAI","Engineer · Forward Deployed Engineer · GTM (Deployment Co.)","The model doing real reasoning, not just a JSON router."],["Supabase","Software Engineer","Realtime, RLS, MCP: the platform used for what it's good at."],["Praxis Robotics","CEO · COO","Reliability and what it would take to deploy."],["Daqstra","CEO · CTO","The data and engineering behind the demo."],["Neuromorphic","CTO · COO","Efficiency, and anything novel about perception or control."],["Microsoft AI","Member of Technical Staff","Agent design and the X factor."]];
 document.getElementById("judges").innerHTML=judges.map(([o,r,c])=>`<div class="panel"><b style="font-size:17px">${o}</b><div style="color:var(--mute);font-size:14px;margin:2px 0 8px">${r}</div><div style="font-size:15px">${c}</div></div>`).join("");
-const m=[["Jibnip","A tiny arm that treats picking up a cube as a major scientific achievement. “I think, therefore I pick.”",1],["Hexcuse","A deadpan perfectionist with six degrees of freedom. “That was within tolerance.”"],["Grabbage","A chaotic crab with two oversized grippers. “If it fits, it ships.”"],["Toolip","A tulip whose stem bends like an arm and whose petals open into a gripper. “Give me a goal and watch me grow.”"],["Servoise","A tortoise with a servo shell that always plans first. “Slow is smooth. Smooth is reproducible.”"],["Plannibal","An overthinking brain with a 47-step checklist. “Step 1 of 47: approach the cube.”"],["Bonklet","Learns physics by collision, and wears a helmet. “Every collision is a learning opportunity.”"],["Logmoth","Drawn to blinking status LEDs. “I saw the logs. I have concerns.”"]];
-document.getElementById("mascots").innerHTML=m.map(([n,d,p])=>`<div class="${p?"pick":""}"><b>${n}${p?' <span class="tag">picked</span>':""}</b>${d}</div>`).join("");
 }
 </script>
 </body>
