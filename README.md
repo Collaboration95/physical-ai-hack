@@ -1,10 +1,12 @@
-![Team Hill Climb — the sparkling summit from our film](docs/art/hill-climb.jpg)
+<p align="center">
+  <img src="docs/art/hill-climb.gif" width="100%" alt="A swarm of stars turns into the OpenAI knot, then the SO-101 arm and the Hill Climb summit logo.">
+</p>
 
-# Jibnip · Robot Cleanup
+# Jibnip · Robot Cleanup by Hill Climb
 
 **Who sets up Jenga after everyone walks away?** We built Jibnip, a robot that takes the scattered blocks and builds the next tower. On our final run, one SO-101 arm placed **11 blocks in 12 grasps**. Five pairs, then a single green block on top.
 
-| Before | After the arm withdrew |
+| Before · 00:17 | After the arm withdrew · 00:35 |
 | --- | --- |
 | ![Eleven scattered blocks on the table](docs/art/start.jpg) | ![Five pairs and a centered green cap](docs/art/tower.jpg) |
 
@@ -55,6 +57,8 @@ Open [the recorded 3D replay](http://127.0.0.1:8796/frame.html?replay=final-1&fp
 - [Bench notes](docs/arm.md), [dashboard](robot.html) and [hardware tools](tools/) document the physical setup. Hardware profiles and calibration stay private. The recorded poses are specific to our table and arm.
 - [Demo source](demo-site/) includes the Three.js room, arm and camera replay. [Hill Climb](demo/hillclimb/) is the animated team end card.
 
-![The opening particle swarm from our film](docs/art/swarm.jpg)
+<p align="center">
+  <img src="docs/art/hill-climb.jpg" width="360" alt="Team Hill Climb">
+</p>
 
 Built by **Hill Climb** at the OpenAI × Hebbian Robotics Physical AI Hackathon.
