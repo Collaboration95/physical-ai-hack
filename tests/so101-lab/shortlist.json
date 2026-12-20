@@ -1,0 +1,382 @@
+[
+  {
+    "id": 1,
+    "score": 33,
+    "n": 4,
+    "ranks": [
+      1,
+      6,
+      1,
+      3
+    ],
+    "copy": [
+      "Last Shot",
+      "A judge sets the target. The arm gets one practice slide to learn the table.",
+      "Give a novice robot one warm-up shot against a human.",
+      "Tape a paddle to the wrist. Use a marked starting line and one cap. Let the judge draw a target between two hazards. A camera keeps both landing marks visible.",
+      "Do five identical strokes. Switch ideas if the landing spread exceeds the scoring band or the cap barely glides.",
+      "OpenAI reads the drawn rules and chooses a safe zone. A local controller corrects the stroke using measured error."
+    ]
+  },
+  {
+    "id": 2,
+    "score": 28,
+    "n": 4,
+    "ranks": [
+      7,
+      2,
+      5,
+      2
+    ],
+    "copy": [
+      "Spoiler Arm",
+      "The robot reads a mystery and physically blacks out the line that gives it away.",
+      "What if a black marker could read?",
+      "Use three handwritten rows and a black card taped to the wrist. Keep the public feed closed until the bar is in place. Swap the sheet for a new ending.",
+      "Try five shuffled pages. If the camera can still read the covered line, widen the bar or lock the frame.",
+      "OpenAI reads the story on a private frame. RUA moves to a row. A second frame checks coverage before the reveal."
+    ]
+  },
+  {
+    "id": 6,
+    "score": 26,
+    "n": 4,
+    "ranks": [
+      2,
+      3,
+      8,
+      5
+    ],
+    "copy": [
+      "One Move",
+      "The arm fixes a false equation by sliding a single paper stroke.",
+      "Can a robot fix bad math with one finger?",
+      "Use calculator digits. Slide the vertical stroke of + to close the upper right of 6. The equation 6 + 4 = 4 becomes 8 − 4 = 4. A diagonal slot keeps the strip upright.",
+      "Test the slider ten times. Give the judge a second equation that cannot be fixed by that move. The robot must refuse.",
+      "OpenAI reads the digits. Check both permitted states in code. RUA slides once, then the camera verifies the new expression."
+    ]
+  },
+  {
+    "id": 20,
+    "score": 25,
+    "n": 4,
+    "ranks": [
+      5,
+      4,
+      3,
+      7
+    ],
+    "copy": [
+      "The Negotiator",
+      "A candy tray inches forward with a good offer and retreats when you bluff.",
+      "Can you talk a robot into giving up the last sweet?",
+      "Tape a folded handle to a tray and keep it attached. Give the robot a secret minimum. The judge offers a handwritten deal. The wrist hesitates before accepting.",
+      "Use three tray stops. Reject if the handle slips. Release the prize only after the arm is parked.",
+      "OpenAI interprets unusual offers. Enforce the budget in code. The arm moves to reject, counter or accept."
+    ]
+  },
+  {
+    "id": 16,
+    "score": 19,
+    "n": 3,
+    "ranks": [
+      6,
+      1,
+      7,
+      0
+    ],
+    "copy": [
+      "Last Bridge",
+      "A judge adds a hazard to a map. The robot bridges the safe route.",
+      "One bridge. Two gaps. A judge with a marker.",
+      "Use two paper channels and two card sliders. The judge draws the thing to avoid. The arm pushes one bridge out. Roll a small ball over it.",
+      "Test the crossing by hand before teaching the pushes. A flat paper token is easier than a rolling ball.",
+      "OpenAI reads the hazard and destination. RUA pushes one slider. Check both ends overlap the banks."
+    ]
+  },
+  {
+    "id": 12,
+    "score": 17,
+    "n": 3,
+    "ranks": [
+      8,
+      0,
+      4,
+      4
+    ],
+    "copy": [
+      "Photo Crasher",
+      "The arm sneaks a paper mascot into the gap in a group photo.",
+      "The first camera accessory that wants to be in the photo.",
+      "Keep the arm on the desk, far in front of the people. Show a countdown. At two seconds take one frame. Put a tiny paper character in the empty slot. Snap.",
+      "Try three poses before implementing any tracking. Keep heads at the back of the scene and use three foreground stops.",
+      "OpenAI picks a clear slot from the photo. RUA raises the character. The saved picture is the proof."
+    ]
+  },
+  {
+    "id": 4,
+    "score": 17,
+    "n": 2,
+    "ranks": [
+      4,
+      0,
+      0,
+      1
+    ],
+    "copy": [
+      "Shadow Tailor",
+      "Move a face drawn on paper. A robot fits a crown to it using only a shadow.",
+      "Can a machine dress a shadow?",
+      "Fix a phone light and a sheet of paper. Tape a crown to the arm. The judge slides the face left or right. The robot moves the shadow back onto the head.",
+      "Test shadow contrast under venue lights. A folded cardboard shade helps. Switch to the photo idea if it washes out.",
+      "OpenAI locates the head. Measure shadow offset from a second frame. Learn the direction and scale from one test move."
+    ]
+  },
+  {
+    "id": 3,
+    "score": 13,
+    "n": 4,
+    "ranks": [
+      3,
+      9,
+      9,
+      10
+    ],
+    "copy": [
+      "Real-world Undo",
+      "Move a desk object. The robot restores the original scene with one push.",
+      "Press undo on a real desk.",
+      "Place three objects on tracks. Show a ghost of the original arrangement. The judge shifts one toward the arm. The robot pushes it back until the outlines match.",
+      "Use one-way movement with physical stops. Verify the cap or box does not rotate when nudged.",
+      "OpenAI compares two images and names the changed object. Local vision measures its offset. RUA restores that lane."
+    ]
+  },
+  {
+    "id": 7,
+    "score": 9,
+    "n": 3,
+    "ranks": [
+      9,
+      5,
+      10,
+      0
+    ],
+    "copy": [
+      "Sock Reunion",
+      "Show one sock. The robot slides its mate out of a lineup or refuses a mismatch.",
+      "A dating service for lonely socks.",
+      "Put three socks in separate paper trays. The judge shows a fourth. The arm pushes the matching tray over, or shakes its head when there is no match.",
+      "Try a tricky pair with similar colors but different patterns. Push the tray so fabric cannot catch on the fingers.",
+      "OpenAI compares pattern and color. RUA pushes a selected tray or performs one small refusal gesture."
+    ]
+  },
+  {
+    "id": 10,
+    "score": 9,
+    "n": 2,
+    "ranks": [
+      0,
+      7,
+      6,
+      0
+    ],
+    "copy": [
+      "Last Check",
+      "Show a packing list and an open bag. The arm sends over the forgotten item.",
+      "The friend who remembers your charger.",
+      "Lay the already packed items out visibly. The judge swaps one out. The robot slides the missing travel item into a shallow open bag from a tray.",
+      "Use a flat pouch with its lip taped down. If the lip catches, end with delivery to the packing mat.",
+      "OpenAI compares the handwritten list to the visible contents. RUA pushes one tray, then the model checks again."
+    ]
+  },
+  {
+    "id": 8,
+    "score": 9,
+    "n": 1,
+    "ranks": [
+      0,
+      0,
+      2,
+      0
+    ],
+    "copy": [
+      "Wrapping Buddy",
+      "An extra hand holds the last fold of wrapping paper while you get tape.",
+      "A third hand at exactly the right moment.",
+      "Use a single box on a mark and a soft pad. Press the seam once hands clear. Leave the other end accessible for tape.",
+      "Test the seam spring-back first. The demo ends when the fold stays closed after release.",
+      "OpenAI identifies the folded state. A human confirms clearance. RUA presses and lifts."
+    ]
+  },
+  {
+    "id": 19,
+    "score": 5,
+    "n": 1,
+    "ranks": [
+      0,
+      0,
+      0,
+      6
+    ],
+    "copy": [
+      "Second Take",
+      "The robot shoots a tiny stop-motion film with an ending the judge writes.",
+      "A film director with one arm.",
+      "Use a paper character and two endings. Six tabletop nudges, six photos, one projected movie. Park the arm before every shot.",
+      "Use a straight track and test two frames. The camera has to stay fixed.",
+      "OpenAI picks the ending and shot order. RUA runs the nudges. The camera makes the proof."
+    ]
+  },
+  {
+    "id": 15,
+    "score": 4,
+    "n": 2,
+    "ranks": [
+      10,
+      0,
+      0,
+      8
+    ],
+    "copy": [
+      "Paper Reveal",
+      "The arm folds one pre-creased flap to finish an image chosen by a clue.",
+      "Turn a clue into a picture with one fold.",
+      "Use two raised tabs, pre-folds and a cardboard sweep tool. Fold the flap whose artwork answers the judge’s clue.",
+      "Try five folds before coding. If they spring back, use a scored card and a tuck stop.",
+      "OpenAI identifies which picture fits, requests a sweep and verifies the image after the arm lifts."
+    ]
+  },
+  {
+    "id": 18,
+    "score": 3,
+    "n": 1,
+    "ranks": [
+      0,
+      8,
+      0,
+      0
+    ],
+    "copy": [
+      "Lost in Translation",
+      "A handwritten request in any language makes the arm raise a matching flag.",
+      "A hotel desk with no shared language.",
+      "Use three flags on hinged cardboard tabs. Let the judge swap the labels. The arm nudges the right tab upright.",
+      "Test each hinge by hand. Ensure the flag stays up on its own.",
+      "OpenAI interprets the request and reads the new labels. RUA taps the right stop."
+    ]
+  },
+  {
+    "id": 5,
+    "score": 2,
+    "n": 1,
+    "ranks": [
+      0,
+      0,
+      0,
+      9
+    ],
+    "copy": [
+      "Plot Twist",
+      "The judge starts a doodle. The arm adds two strokes so a second model can guess it.",
+      "Finish my thought in two lines.",
+      "Give the judge a printed circle as a starting point. A clue card guides two marker strokes. A fresh model sees only the final photo.",
+      "Use a short felt marker and test contact height. Handwriting and calibration cost time.",
+      "OpenAI chooses two strokes and a second call guesses the result blind."
+    ]
+  },
+  {
+    "id": 9,
+    "score": 1,
+    "n": 1,
+    "ranks": [
+      0,
+      10,
+      0,
+      0
+    ],
+    "copy": [
+      "The Perfect Dip",
+      "A robot lifts a teabag when the color matches a judge’s swatch.",
+      "How dark is dark enough?",
+      "Pre-clip a bag to the jaw. Use cold liquid in a stable cup on a tray. A washable color strip can make the change easier to see.",
+      "Time a manual trial. If the color change is too slow or inconsistent, skip it.",
+      "OpenAI reads the target. A local color comparison triggers one RUA lift."
+    ]
+  },
+  {
+    "id": 11,
+    "score": 0,
+    "n": 0,
+    "ranks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "copy": [
+      "Tiny Foley Artist",
+      "Draw a horse or a giant. The arm makes the sound effects on the desk.",
+      "Live sound for a silent sketch.",
+      "Tape a pen to the gripper. Use a cardboard box and an empty cup as instruments. Keep a single short rhythm per cue.",
+      "Test audibility across the room before writing software.",
+      "OpenAI interprets the drawing. RUA plays a locally timed tap pattern."
+    ]
+  },
+  {
+    "id": 13,
+    "score": 0,
+    "n": 0,
+    "ranks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "copy": [
+      "Mystery Weight",
+      "A judge hides coins in a cup. The arm tests two cups and calls its guess.",
+      "Find the heavy one without looking inside.",
+      "Use two identical opaque cups and a flexible card on the wrist. Compare tip deflection at the same commanded travel, then point.",
+      "Swap cup positions blindly. If the result follows the surface instead of the coins, stop.",
+      "Vision measures deflection. OpenAI requests another test when the results disagree."
+    ]
+  },
+  {
+    "id": 14,
+    "score": 0,
+    "n": 0,
+    "ranks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "copy": [
+      "Jenga Partner",
+      "A human starts a loose block. The arm pulls it out and stacks it on top.",
+      "One real tower turn, shared between two players.",
+      "Use the center of layer 17. Start it 27 mm out. Pinch the sides, clear the tower, lift and replace on layer 19. No wrist rotation needed.",
+      "Try carrying an isolated block level first. The stock geometry failed in our simulation. Keep it as a side test.",
+      "OpenAI compares before and after photos. RUA would execute calibrated poses, stopping when nearby blocks shift."
+    ]
+  },
+  {
+    "id": 17,
+    "score": 0,
+    "n": 0,
+    "ranks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "copy": [
+      "Page Partner",
+      "Follow a handwritten recipe. The robot turns the tabbed page at the last step.",
+      "Turn the page when your hands are full.",
+      "Use a single thick page, a raised tab and a taped-down notebook. One sweep turns it.",
+      "Try five sweeps. Static, bent corners and extra pages can break this demo.",
+      "OpenAI identifies the completed step, requests the sweep and verifies the new page."
+    ]
+  }
+]

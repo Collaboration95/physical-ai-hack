@@ -1,0 +1,14 @@
+stock 1 mm depth, best W x H [3.7 2.2] mm, best fraction of nominal window 0.15
+stock 3 mm depth, best W x H [24.1 14.5] mm, best fraction of nominal window 0.96
+stock 5 mm depth, best W x H [27.6 16.5] mm, best fraction of nominal window 1.1
+stock 10 mm depth, best W x H [33.1 11.5] mm, best fraction of nominal window 1.32
+stock 15 mm depth, best W x H [37.4 14.3] mm, best fraction of nominal window 1.49
+stock 20 mm depth, best W x H [41.6 17.1] mm, best fraction of nominal window 1.67
+stock 30 mm depth, best W x H [47.8 22.7] mm, best fraction of nominal window 1.91
+soft 1 mm depth, best W x H [11.3  3.1] mm, best fraction of nominal window 0.45
+soft 3 mm depth, best W x H [11.7  4.6] mm, best fraction of nominal window 0.47
+soft 5 mm depth, best W x H [19.5 12.2] mm, best fraction of nominal window 0.81
+soft 10 mm depth, best W x H [26.6 13.2] mm, best fraction of nominal window 1.06
+soft 15 mm depth, best W x H [33.  14.2] mm, best fraction of nominal window 1.32
+soft 20 mm depth, best W x H [38.8 15.2] mm, best fraction of nominal window 1.55
+soft 30 mm depth, best W x H [48.6 17.3] mm, best fraction of nominal window 1.94
