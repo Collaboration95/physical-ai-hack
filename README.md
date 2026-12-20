@@ -1,8 +1,14 @@
 <p align="center">
-  <img src="docs/art/hill-climb.gif" width="100%" alt="A swarm of stars turns into the OpenAI knot, then the SO-101 arm and the Hill Climb summit logo.">
+  <a href="https://htmlpreview.github.io/?https://github.com/Collaboration95/physical-ai-hack/blob/main/docs/slides.html">
+    <img src="docs/art/hill-climb.gif" width="100%" alt="A swarm of stars turns into the OpenAI knot, then the SO-101 arm and the Hill Climb summit logo.">
+  </a>
 </p>
 
 # Jibnip · Robot Cleanup by Hill Climb
+
+**[Open the interactive slides](https://htmlpreview.github.io/?https://github.com/Collaboration95/physical-ai-hack/blob/main/docs/slides.html)** · [Watch the 31-second demo](https://htmlpreview.github.io/?https://github.com/Collaboration95/physical-ai-hack/blob/main/docs/slides.html#demo) · [Download the HTML deck](https://raw.githubusercontent.com/Collaboration95/physical-ai-hack/main/docs/slides.html)
+
+Press **Space** to start, **← →** to navigate, **F** for fullscreen and **M** for sound.
 
 **Who sets up Jenga after everyone walks away?** We built Jibnip, a robot that takes the scattered blocks and builds the next tower. On our final run, one SO-101 arm placed **11 blocks in 12 grasps**. Five pairs, then a single green block on top.
 
