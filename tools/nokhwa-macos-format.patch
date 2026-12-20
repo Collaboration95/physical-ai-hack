@@ -1,0 +1,19 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1046,7 +1046,7 @@
+                 if dimensions.height == descriptor.resolution().height() as i32
+                     && dimensions.width == descriptor.resolution().width() as i32
+                 {
+-                    selected_format = format.internal;
++
+ 
+                     for range in ns_arr_to_vec::<AVFrameRateRange>(unsafe {
+                         msg_send![format.internal, videoSupportedFrameRateRanges]
+@@ -1054,6 +1054,7 @@
+                         let max_fps: f64 = unsafe { msg_send![range.inner, maxFrameRate] };
+                         // Older Apple cameras (i.e. iMac 2013) return 29.97000002997 as FPS.
+                         if (f64::from(descriptor.frame_rate()) - max_fps).abs() < 0.999 {
++                            selected_format = format.internal;
+                             selected_range = range.inner;
+                             break;
+                         }

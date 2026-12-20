@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Team Hill Climb – end card</title>
+<style>
+html,body{margin:0;background:#05060a;overflow:hidden}
+#stage{position:relative;width:100vw;height:100vh;background:#05060a}
+#glow{position:absolute;inset:0}
+canvas{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="stage"><canvas id="bg"></canvas><canvas id="cv"></canvas></div>
+<script>
+// Hill Climb end card. Swarm-word technique (seeded points -> sampled targets, per-point arc + delay),
+// adapted from slides-ref/pack-index.html #s16. Everything is a pure function of t: window.renderAt(t).
+// ?w=1920&h=1080 sets the size (portrait: ?w=1080&h=1920). Plays once over DUR seconds.
+const q = new URLSearchParams(location.search)
+const W = +q.get('w') || 1920, H = +q.get('h') || 1080, DUR = 4
+const cv = document.getElementById('cv'), bg = document.getElementById('bg')
+for (const c of [cv, bg]) { c.width = W; c.height = H; c.style.width = '100vw'; c.style.height = '100vh' }
+const g = cv.getContext('2d'), gb = bg.getContext('2d')
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const rng = (a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 })(90210)
+const arrive = p => p < .5 ? 4 * p * p * p : (q => 1 + 2.2 * Math.pow(q - 1, 3) + 1.2 * Math.pow(q - 1, 2))(p * 2 - 1) * .5 + .5
+const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
+
+const portrait = H > W, S = portrait ? W / 1080 : H / 1080
+// layout
+const hillX0 = portrait ? W * .06 : W * .22, hillX1 = portrait ? W * .94 : W * .78
+const baseY = portrait ? H * .56 : H * .60, hillH = portrait ? H * .20 : H * .36
+const textY = portrait ? H * .72 : H * .80
+// smooth single hill: main summit + a soft shoulder on the left; param u in [0,1] left->right
+const hillY = u => {
+  const g1 = Math.exp(-Math.pow((u - .58) / .17, 2)), g2 = .42 * Math.exp(-Math.pow((u - .27) / .13, 2))
+  const e = Math.sin(Math.PI * u)   // pin both feet to the baseline
+  return baseY - hillH * Math.min(1, (g1 + g2)) * Math.pow(e, .35)
+}
+const hillPt = u => [hillX0 + (hillX1 - hillX0) * u, hillY(u)]
+// arc-length table
+const TAB = []; { let L = 0, p = hillPt(0); TAB.push([0, 0]); for (let i = 1; i <= 2000; i++) { const u = i / 2000, c = hillPt(u); L += Math.hypot(c[0] - p[0], c[1] - p[1]); p = c; TAB.push([u, L]) } }
+const HL = TAB[TAB.length - 1][1]
+const uAt = s => { let lo = 0, hi = TAB.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; TAB[m][1] < s ? lo = m : hi = m } const a = TAB[lo], b = TAB[hi]; return a[0] + (b[0] - a[0]) * (s - a[1]) / ((b[1] - a[1]) || 1) }
+let summitU = 0, sy = 1e9; for (let i = 0; i <= 1000; i++) { const y = hillY(i / 1000); if (y < sy) { sy = y; summitU = i / 1000 } }
+
+// ---- targets: hill outline points + text points
+const pts = []   // [x, y, kind] kind 0 hill, 1 text, 2 "Team" text (warm)
+const NH = 3600
+for (let i = 0; i < NH; i++) {
+  const s = (i + rng() * .9) / NH * HL, u = uAt(s), [x, y] = hillPt(u)
+  const j = (rng() - .5) * 2.2 * S, k = (rng() - .5) * 2.2 * S
+  pts.push([x + j, y + k, 0, u])
+}
+const sampleText = () => {
+  const off = document.createElement('canvas'); off.width = W; off.height = H
+  const o = off.getContext('2d', { willReadFrequently: true })
+  const fam = '"Helvetica Neue", Inter, "SF Pro Display", Arial, sans-serif'
+  const draw = (txt, fs, y, ls, wt) => { o.font = `${wt} ${fs}px ${fam}`; o.letterSpacing = ls + 'px'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(txt, W / 2 + ls / 2, y) }
+  const fs = (portrait ? 190 : 200) * S * (portrait ? 1 : 1.0)
+  const out = []
+  for (const [txt, f, y, ls, wt, kind, step] of [
+    ['Hill Climb', portrait ? 168 * S : fs, textY, -.02 * fs, 800, 1, portrait ? 3.4 * S : 3.6 * S],
+    ['TEAM', (portrait ? 56 : 54) * S, textY - (portrait ? 150 * S : 160 * S), 22 * S, 700, 2, 3.4 * S]]) {
+    o.clearRect(0, 0, W, H); o.fillStyle = '#fff'; draw(txt, f, y, ls, wt)
+    const d = o.getImageData(0, 0, W, H).data
+    for (let yy = step / 2; yy < H; yy += step) for (let xx = step / 2; xx < W; xx += step) {
+      const px = xx + (rng() - .5) * step * .7, py = yy + (rng() - .5) * step * .7
+      if (d[((py | 0) * W + (px | 0)) * 4 + 3] > 128) out.push([px, py, kind, 0])
+    }
+  }
+  return out
+}
+let ready = (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
+  pts.push(...sampleText()); init(); window.__ready = true
+})
+
+let A = null, N = 0
+const FREE = 90
+function init() {
+  N = pts.length; const T = N + FREE
+  A = { sx: new Float32Array(T), sy: new Float32Array(T), vx: new Float32Array(T), vy: new Float32Array(T), d: new Float32Array(T), du: new Float32Array(T),
+    px: new Float32Array(T), py: new Float32Array(T), ph: new Float32Array(T), r: new Uint8Array(T), tw: new Float32Array(T), tf: new Float32Array(T) }
+  for (let i = 0; i < T; i++) {
+    const free = i >= N, p = free ? [0, 0, 0, 0] : pts[i], [tx, ty, kind, u] = p
+    // enter from the edges: ring around the frame, swept in
+    const a = rng() * 6.283, rad = (.55 + rng() * .6) * Math.hypot(W, H) / 2
+    A.sx[i] = W / 2 + Math.cos(a) * rad * (W / Math.hypot(W, H)) * 1.5; A.sy[i] = H / 2 + Math.sin(a) * rad * (H / Math.hypot(W, H)) * 1.5
+    if (free) { A.sx[i] = rng() * W; A.sy[i] = rng() * H }
+    A.vx[i] = (rng() - .5) * 60 * S; A.vy[i] = (rng() - .5) * 40 * S
+    A.ph[i] = rng() * 6.283; A.r[i] = rng() < .82 ? 0 : 1
+    A.tw[i] = .6 + rng() * 2.2; A.tf[i] = rng()
+    if (free) continue
+    // hill points land during 0 .. 1.45 (left->right ripple with scatter); text during 1.1 .. 2.3
+    if (kind === 0) { A.d[i] = .02 + .42 * u + .28 * rng(); A.du[i] = .6 + .25 * rng() }
+    else { A.d[i] = 1.15 + .55 * rng() + .35 * (tx / W); A.du[i] = .8 + .3 * rng() }
+    if (rng() < .02) A.d[i] += .35
+    const dx = tx - A.sx[i], dy = ty - A.sy[i], L = Math.hypot(dx, dy) || 1, c = (rng() - .5) * Math.min(420 * S, L * .5)
+    A.px[i] = -dy / L * c; A.py[i] = dx / L * c
+  }
+}
+const P = [0, 0]
+const at = (i, t, out) => {
+  const br = .7 * S, bx = Math.sin(t * .9 + A.ph[i]) * br, by = Math.cos(t * 1.13 + A.ph[i] * 1.7) * br
+  if (i >= N) { out[0] = ((A.sx[i] + A.vx[i] * t) % W + W) % W; out[1] = ((A.sy[i] + A.vy[i] * t) % H + H) % H; return 1 }
+  const d = A.d[i], p = clamp((t - d) / A.du[i]), hold = Math.min(t, d)
+  const fx = A.sx[i] + A.vx[i] * hold, fy = A.sy[i] + A.vy[i] * hold
+  const e = arrive(p), s = Math.sin(Math.PI * Math.min(1, p))
+  out[0] = fx + (pts[i][0] - fx) * e + A.px[i] * s + bx * e
+  out[1] = fy + (pts[i][1] - fy) * e + A.py[i] * s + by * e
+  return p
+}
+
+const WHITE = [255, 255, 255], WARM = [255, 190, 120]
+function drawBg(t) {
+  gb.fillStyle = '#05060a'; gb.fillRect(0, 0, W, H)
+  const fade = clamp(t / 1.2)
+  let r = gb.createRadialGradient(W / 2, baseY - hillH * .6, 0, W / 2, baseY - hillH * .6, Math.max(W, H) * .6)
+  r.addColorStop(0, `rgba(70,80,120,${.28 * fade})`); r.addColorStop(.5, `rgba(30,34,60,${.14 * fade})`); r.addColorStop(1, 'rgba(5,6,10,0)')
+  gb.fillStyle = r; gb.fillRect(0, 0, W, H)
+  // warm haze at the summit, blooms once the hill is drawn
+  const [sx, syy] = hillPt(summitU), wf = clamp((t - 1.3) / 1.2) * (.8 + .2 * Math.sin(t * 2))
+  r = gb.createRadialGradient(sx, syy, 0, sx, syy, 380 * S)
+  r.addColorStop(0, `rgba(255,170,100,${.22 * wf})`); r.addColorStop(1, 'rgba(255,170,100,0)')
+  gb.fillStyle = r; gb.fillRect(0, 0, W, H)
+  // ground haze behind the text
+  r = gb.createRadialGradient(W / 2, textY, 0, W / 2, textY, 700 * S)
+  r.addColorStop(0, `rgba(255,255,255,${.06 * clamp((t - 1.4) / 1)})`); r.addColorStop(1, 'rgba(255,255,255,0)')
+  gb.fillStyle = r; gb.fillRect(0, 0, W, H)
+}
+
+function renderAt(t) {
+  if (!A) return
+  t = clamp(t, 0, DUR)
+  drawBg(t)
+  const out = clamp((DUR - t) / .6)            // gentle fade at the end
+  const master = ease(clamp(t / .35)) * out
+  g.clearRect(0, 0, W, H); g.lineCap = 'round'
+  const T = N + FREE
+  // dot passes grouped by colour/size; stroke each pass once. Twinkle modulates alpha in 3 bands.
+  const passes = []
+  for (let band = 0; band < 3; band++) for (let r = 0; r < 2; r++) for (let kc = 0; kc < 2; kc++) passes.push([band, r, kc])
+  for (const [band, r, kc] of passes) {
+    g.beginPath()
+    for (let i = 0; i < N; i++) {
+      if ((A.tf[i] * 3 | 0) !== band || A.r[i] !== r) continue
+      const warm = pts[i][2] === 2 || (pts[i][2] === 0 && false)
+      if ((warm ? 1 : 0) !== kc) continue
+      const p = at(i, t, P)
+      if (p < 1 && p > 0) { const x = P[0], y = P[1]; at(i, t - .014, P); g.moveTo(P[0], P[1]); g.lineTo(x, y) } else { g.moveTo(P[0] - .01, P[1]); g.lineTo(P[0], P[1]) }
+    }
+    // twinkle: the band's alpha pulses with its own phase; settled dots twinkle more
+    const tw = .72 + .28 * Math.sin(t * (2.2 + band * 1.3) + band * 2.1 + r)
+    const col = kc ? WARM : WHITE
+    g.lineWidth = (r ? 4.6 : 3.2) * S; g.strokeStyle = `rgb(${col})`; g.globalAlpha = (.92 - band * .18) * tw * master
+    g.stroke()
+  }
+  // wandering dust
+  g.beginPath(); for (let i = N; i < T; i++) { at(i, t, P); g.moveTo(P[0] - .01, P[1]); g.lineTo(P[0], P[1]) }
+  g.lineWidth = 2.4 * S; g.strokeStyle = '#fff'; g.globalAlpha = .3 * master; g.stroke()
+  // glints: a few settled points flare as a 4-point star, deterministic schedule
+  const settled = clamp((t - 1.2) / .6)
+  if (settled > 0) {
+    for (let k = 0; k < 26; k++) {
+      const i = (k * 977 + 13) % N, per = 1.1 + (k % 5) * .23, ph = (t * 1 + k * .37 + (k * 7 % 11) * .1) % per, w = .38
+      if (ph > w || t < A.d[i] + A.du[i]) continue
+      const f = Math.sin(Math.PI * ph / w), len = (9 + (k % 4) * 4) * S * f, [x, y] = at(i, t, P) && P
+      g.globalAlpha = .95 * f * master * settled; g.lineWidth = 1.5 * S; g.strokeStyle = pts[i][2] === 2 ? '#ffd9b0' : '#fff'
+      g.beginPath(); g.moveTo(x - len, y); g.lineTo(x + len, y); g.moveTo(x, y - len); g.lineTo(x, y + len); g.stroke()
+      g.globalAlpha = .5 * f * master * settled; g.lineWidth = 8 * S; g.beginPath(); g.arc(x, y, 0.1, 0, 6.3); g.stroke()
+    }
+  }
+  // the climber: a warm dot walks the outline to the summit
+  const c0 = 2.05, c1 = 3.35
+  if (t > c0) {
+    const p = ease(clamp((t - c0) / (c1 - c0))), s = uAt(HL * 0 + 0) * 0
+    const u = p * summitU, [x, y] = hillPt(u)
+    // trail
+    for (let k = 1; k <= 18; k++) {
+      const [tx2, ty2] = hillPt(Math.max(0, u - k * .006)), a = (1 - k / 18)
+      g.globalAlpha = .5 * a * master; g.fillStyle = '#ffb877'; g.beginPath(); g.arc(tx2, ty2, (5.5 - k * .22) * S, 0, 6.3); g.fill()
+    }
+    const rg = g.createRadialGradient(x, y, 0, x, y, 46 * S)
+    rg.addColorStop(0, 'rgba(255,200,140,.85)'); rg.addColorStop(1, 'rgba(255,170,100,0)')
+    g.globalAlpha = master * clamp((t - c0) / .2); g.fillStyle = rg; g.beginPath(); g.arc(x, y, 46 * S, 0, 6.3); g.fill()
+    g.fillStyle = '#fff4e4'; g.beginPath(); g.arc(x, y, 6.5 * S, 0, 6.3); g.fill()
+    // summit flare when it arrives
+    const af = clamp((t - c1) / .5)
+    if (af > 0) {
+      const f = Math.sin(Math.PI * Math.min(1, af)), L = 70 * S * f
+      g.globalAlpha = master * f; g.strokeStyle = '#ffe2c0'; g.lineWidth = 2.4 * S
+      g.beginPath(); g.moveTo(x - L, y); g.lineTo(x + L, y); g.moveTo(x, y - L); g.lineTo(x, y + L); g.stroke()
+      g.globalAlpha = master * .5 * (1 - af); g.lineWidth = 1.6 * S; g.beginPath(); g.arc(x, y, (10 + 60 * af) * S, 0, 6.3); g.stroke()
+    }
+  }
+  g.globalAlpha = 1
+  // fade the background too
+  if (out < 1) { gb.globalAlpha = 1 - out; gb.fillStyle = '#05060a'; gb.fillRect(0, 0, W, H); gb.globalAlpha = 1 }
+}
+window.renderAt = renderAt
+window.DUR = DUR
+ready.then(() => { const tt = q.get('t'); if (tt !== null) renderAt(+tt); else if (!q.has('render')) { const t0 = performance.now(); (function loop() { const t = (performance.now() - t0) / 1000; renderAt(t); if (t < DUR) requestAnimationFrame(loop) })() } })
+</script></body></html>

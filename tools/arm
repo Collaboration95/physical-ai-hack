@@ -1,0 +1,34 @@
+#!/bin/bash
+# Local Hebbian installation for this Mac. No command enables torque.
+set -eu
+cd "$(dirname "$0")/.."
+root=$PWD
+export PATH="$root/.venv/bin:$root/.venv/node_modules/.bin:$PATH"
+export HEBBIAN_NO_UPDATE_CHECK=1
+export RUA_API_URL=http://127.0.0.1:8792
+serial=$(cat "$root/.arm-local/controller-serial" 2>/dev/null || true)
+rua_dir="$root/.venv/src/rua"
+server="$rua_dir/target/debug/hebbian-rua-server"
+case "${1:-}" in
+  list) exec "$root/.venv/bin/so101" list ;;
+  check) : "${serial:?Set .arm-local/controller-serial first}"; exec "$root/.venv/bin/python" tools/arm_check.py "$serial" ;;
+  setup)
+    case "${2:-}" in
+      stock|soft-gripper-camera) exec "$root/.venv/bin/so101" setup --no-auto-connect --model-variant "$2" ;;
+      *) echo "Choose stock or soft-gripper-camera to match the physical arm." >&2; exit 2 ;;
+    esac ;;
+  discover) exec "$server" so101-discover ;;
+  serve)
+    export LIVEKIT_CAMERA_WIDTH=640 LIVEKIT_CAMERA_HEIGHT=480
+    export LIVEKIT_CAMERA_CAPTURE_FPS=30 LIVEKIT_CAMERA_STREAM_FPS=10
+    export HF_LEROBOT_CALIBRATION="$root/.arm-local"
+    "$root/.venv/bin/python" tools/arm_screen.py --verify
+    cd "$rua_dir"
+    # Keep the display and system awake only while this server PID exists.
+    /usr/bin/caffeinate -di -w "$$" &
+    exec "$server" serve --config "$HF_LEROBOT_CALIBRATION/server.json" \
+      --configuration-directory "$HF_LEROBOT_CALIBRATION/store" --local-only-no-remote-cameras ;;
+  viewer) cd "$rua_dir"; exec pnpm start:viewer ;;
+  state) exec "$root/.venv/bin/rua" state --api-url "$RUA_API_URL" --raw ;;
+  *) echo "Usage: tools/arm {list|check|setup stock|setup soft-gripper-camera|discover|serve|viewer|state}" >&2; exit 2 ;;
+esac

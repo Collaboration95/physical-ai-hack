@@ -1,30 +1,58 @@
-<p align="center">
-  <img src="assets/jibnip.svg" width="768" alt="Jibnip, a yellow robot arm with one big eye, picks up a teal cube, sets it on a pad, then says something. A different quip every cycle, eight in all.">
-</p>
+# Robot Cleanup · Team Hill Climb
 
-# physical-ai-hack
+**Who sets up Jenga after everyone walks away?** We built Jibnip, a robot that takes the scattered blocks and builds the next tower. On our final run, one SO-101 arm placed **11 blocks in 12 grasps**. Five pairs, then a single green block on top.
 
-> “I think, therefore I pick.” — Jibnip
+![3D view of Jibnip with its camera feeds and the control interface, from our demo film](docs/art/jibnip.jpg)
 
-Our build for a one-day Physical AI hackathon. An OpenAI-powered agent gets a goal and drives an SO-101 robot arm through [Hebbian's RUA SDK](https://github.com/Hebbian-Robotics/rua).
+[3D replay](#replay-the-run) · [Astra controller brief](hack/RUA-AGENT.md) · [Physical run log](hack/RUA-RUNS.md) · [MuJoCo experiments](tests/so101-lab/)
 
-**Status:** ideation. Nothing is built yet.
+## We asked Astra for advice. It suggested dominoes.
 
-## Repo map
+Our early scripts could report a completed move with a finger resting on top of a block. We showed the failures to GPT-6.3 Astra. Its [recommendation](hack/EVAL-ASTRA.md) was to spend the remaining time knocking down five dominoes.
 
-| Path | What |
-|---|---|
-| [`hack/EVENT.md`](hack/EVENT.md) | Event facts: rules, deliverables, criteria, prizes |
-| [`hack/VIBE.md`](hack/VIBE.md) | What to optimise for, judge personas, angles |
-| [`hack/DECISIONS.md`](hack/DECISIONS.md) | Decisions log |
-| [`docs/brief.html`](docs/brief.html) | Visual brief: constraints, the control loop, RUA, Supabase, the panel. Download and open it in a browser. |
+With help from Hebbian Robotics, we recalibrated the arm and put **GPT-6.3 Astra in the control loop**. We kept the Jenga blocks.
 
-## Stack (planned)
+| Before | After the arm withdrew |
+| --- | --- |
+| ![Eleven scattered blocks on the table](docs/art/start.jpg) | ![Five pairs and a centered green cap](docs/art/tower.jpg) |
 
-- **Robot:** SO-101 arm, driven through the RUA SDK
-- **Brain:** OpenAI models (required)
-- **Backend:** Supabase
+## How Astra and Hebbian RUA work together
 
-## Mascot
+1. **Observe.** An overhead iPhone locates loose pieces. A side webcam shows tower height. A wrist camera shows whether the block sits squarely between the fingers.
+2. **Decide.** GPT-6.3 Astra runs in Codex with our [controller instructions](hack/RUA-AGENT.md). It reads fresh images and joint feedback, chooses the next short action and writes a motion job. The earlier Python scripts are experiments.
+3. **Move.** [Hebbian’s RUA SDK and CLI](https://github.com/Hebbian-Robotics/rua) connect the agent to the SO-101. RUA executes the requested poses, gripper commands and speed limits, then returns measured joint positions, gripper opening and job status.
+4. **Check.** Astra inspects the new scene before continuing. After a release, it checks that the block stayed put as the fingers withdrew.
 
-Jibnip, a tiny arm very proud of picking up a cube. The banner is drawn by [`tools/mascot_banner.py`](tools/mascot_banner.py): `python3 tools/mascot_banner.py assets/jibnip.svg`.
+We used **Hebbian Cloud RUA** for the second robot sequence in the film. The black-arm tower run documented here used Hebbian’s RUA server locally over USB. The white 3D arm in the interface visualizes the run using recorded joint feedback.
+
+![Exploded 3D view of the SO-101 with its camera, gripper, motors and arm sections](docs/art/exploded.jpg)
+
+## Why one extra grasp?
+
+On the fourth level the gripper reported 9.4°. That looked normal. The wrist camera showed the orange block tipping. Astra set it down on clear table space and picked it up closer to the middle. The second reading was almost identical, but this time the block lay flat beside yellow.
+
+| First grip · 9.4° | Second grip · 9.3° |
+| --- | --- |
+| ![The orange block tips in the jaws](docs/art/tilt.jpg) | ![The same block held flat after the retry](docs/art/regrip.jpg) |
+
+The run took **120 jobs and 20 minutes 47 seconds** across two sessions, including the gap. The team rerouted a cable, moved loose pieces between jobs and asked for extra floors. The arm made all eleven tower placements. These figures describe one physical run.
+
+## Replay the run
+
+With Node.js 22.12 or newer, run the following from the repository root.
+
+```sh
+cd demo-site
+JIBNIP_LIVE=0 node server.mjs
+```
+
+Open [the recorded 3D replay](http://127.0.0.1:8796/frame.html?replay=final-1&fps=30) or the [interactive demo](http://127.0.0.1:8796/). Playback needs no robot or API key. See [the demo guide](demo-site/README.md) for camera timing and how the replay was built.
+
+## Explore the build
+
+- [Run analysis](hack/RUN-ANALYSIS.md) and [motion diagnosis](hack/MOTION-DIAGNOSIS.md) explain the missed grasps, cable snags and changes to the agent brief.
+- [MuJoCo lab](tests/so101-lab/) contains the model, simulations and benchmark results. Simulation numbers are separate from hardware measurements.
+- [Bench notes](docs/arm.md), [dashboard](robot.html) and [hardware tools](tools/) document the physical setup. Hardware profiles and calibration stay private. The recorded poses are specific to our table and arm.
+- [Demo source](demo-site/) includes the Three.js room, arm and camera replay. [Hill Climb](demo/hillclimb/) is the animated team end card.
+
+Built by **Hill Climb** at the OpenAI × Hebbian Robotics Physical AI Hackathon.

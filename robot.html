@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jibnip · My robot arm</title>
+<style>
+*{box-sizing:border-box}body{margin:18px auto 42px;width:94%;max-width:890px;font:16px/1.5 system-ui,sans-serif;color:#171717;background:#fff;color-scheme:light}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-weight:800}small,.sub{font-size:13px;color:#444}h1{font-size:clamp(26px,5vw,39px);letter-spacing:-.045em;line-height:1.12;margin:22px 0 10px}h2{font-size:20px;margin:0 0 8px;letter-spacing:-.03em}p{margin:6px 0 14px}a{color:inherit;text-underline-offset:3px}button,.link{font:inherit;font-size:14px;cursor:pointer;padding:10px 14px;border:1px solid var(--border,#90a5ae80);border-radius:11px;background:transparent;color:inherit;text-decoration:none;font-weight:650}button:hover,.link:hover,summary:hover{opacity:.78}
+.primary{background:#f2f2f2;color:#171717;border-color:#777}#status{font-size:13px;padding:5px 10px;border-radius:30px;background:#f2f2f2;color:#171717}#status.ok{background:#f2f2f2;color:#171717}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin:18px 0}.map{background:#f2f2f2;color:#171717;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:center}.map svg{max-height:230px;width:100%;display:block}.map p{min-height:48px;margin:0}.pin{cursor:pointer}.pin circle{fill:#fff;stroke:#173740;stroke-width:2}.pin.active circle,.pin:hover circle{fill:#ffce46}.pin text{font:bold 15px system-ui;fill:#173740;text-anchor:middle;pointer-events:none}
+#joints{display:grid;gap:5px}#joints button{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:9px;text-align:left}#joints button.active{background:#f2f2f2;color:#171717;border-color:#777}output{font:600 14px ui-monospace,monospace}
+aside{background:#f2f2f2;color:#171717;border-radius:14px;padding:15px;margin:14px 0}details{padding:13px 0;border-bottom:1px solid var(--border,#90a5ae70)}summary{cursor:pointer;font-weight:700}li{margin:7px 0}code{overflow-wrap:anywhere;font-size:.9em}footer{margin-top:22px}#note{margin-top:8px;min-height:18px}
+@media(max-width:560px){.split{grid-template-columns:1fr}.map svg{height:180px}#joints{grid-template-columns:1fr 1fr}#joints button{display:grid;font-size:13px}nav a{flex-grow:1;text-align:center}}
+
+.eyes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.eyes figure{margin:0;min-width:0}.eyes figcaption{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:6px}
+.view{position:relative;aspect-ratio:4/3;border-radius:14px;background:#eee;color:#222;overflow:hidden;display:grid;place-items:center}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view span{text-align:center;padding:12px;font-size:14px}
+.eyes small{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.eyes{grid-template-columns:1fr}}
+</style>
+<header><span>JIBNIP &nbsp; <small>SO-101</small></span><span id="status" role="status">Guide only · no live signal</span></header>
+<main>
+<h1>Pick up a small object and put it back.</h1>
+<section aria-labelledby="house1">
+<h2 id="house1">Real arm · Flat block house · 20 December 2026</h2>
+<p>Five of six blocks placed before USB communication failed during the final pickup. The last view shows the blue base, green walls, yellow crossbar and one orange roof slope. Motor power was unverified when the arm and both cameras went offline.</p>
+<p><a href=".arm-local/agent/house-1/obs-start/000.jpg">Loose blocks at the start</a> · <a href=".arm-local/agent/house-1/obs-52/000.jpg">Five blocks placed</a> · <a href="hack/RUA-RUNS.md">Run notes</a></p>
+</section>
+<section aria-labelledby="final1">
+<h2 id="final1">Real arm · Five pairs and a green cap · 20 December 2026</h2>
+<p>Jibnip stacked all eleven colored blocks. Both cameras showed the last green block centered across the fifth pair after withdrawal. The user fixed the cable loop and loose pieces moved between jobs. Jibnip set down a tilted orange block and picked it up again in the middle.</p>
+<p>120 completed jobs through withdrawal · 222 steps · 12 grasps · 20 min 47 s · <a href=".arm-local/agent/final-1/green-final/000.jpg">Overhead</a> · <a href=".arm-local/agent/final-1/green-final/001.jpg">Side view</a> · <a href="hack/RUA-RUNS.md">Run notes</a></p>
+<p>Two more jobs filmed a closed-gripper salute after the hand cleared. The arm raised its gripper 60 mm beside the tower. The controller limited the last target.</p>
+<p id="final1-park">At 15:03 SGT the arm was stopped to the side, powered and connected. The home path crossed the tower at that time.</p>
+</section>
+<section aria-labelledby="tower2">
+<h2 id="tower2">Real arm · Three-floor rehearsal with assistance · 20 December 2026</h2>
+<p>The right-hand tower stood after homing. Jibnip made six grasps. Five placements held unaided. Red came off as the gripper lifted and was reset outside the robot jobs. The user rerouted the wrist cable. Five colored blocks remain loose.</p>
+<p>46 completed jobs · 1 limited hover · 108 steps · 7 min 58 s · <a href=".arm-local/agent/tower-2/final/000.jpg">Final overhead</a> · <a href=".arm-local/agent/tower-2/final/001.jpg">Final side view</a> · <a href="hack/RUA-RUNS.md">Run notes</a></p>
+<p>Across both tower runs, all 11 grasps lifted a block. Nine placements held in alignment without help. Yellow needed a second grasp and a person reset red. <a href="hack/RUN-ANALYSIS.md">Review the attempts</a> · <a href="hack/RUA-AGENT.md">Live controller brief</a></p>
+</section>
+<section aria-labelledby="tower1">
+<h2 id="tower1">Real arm · Three-floor tower · 20 December 2026</h2>
+<p>Jibnip placed four blocks on an existing three-block base. The side and overhead views show all three floors standing after homing. Yellow and red span the base. Orange and green span the second floor.</p>
+<p>52 completed jobs · 72 steps · 8 min 39 s · <a href=".arm-local/agent/tower-1/final/000.jpg">Final overhead</a> · <a href=".arm-local/agent/tower-1/final/001.jpg">Final side view</a> · <a href="hack/RUA-RUNS.md">Run notes</a></p>
+</section>
+<h2>Real arm · Two reaches, a turn and a return</h2>
+<video controls playsinline preload="metadata" style="display:block;width:100%;max-width:760px" src=".arm-local/dual-warm.mp4"></video>
+<p>The arm completed all nine moves and returned to rest without a fault. The side view shows the arm. The iPhone shows the objects. No pickup yet.</p>
+<p><a href=".arm-local/iphone-warm.mp4">iPhone recording</a> · <a href=".arm-local/dual-reach.mp4">First coordinated reach</a> · <a href=".arm-local/dual-survey.mp4">Wrist sweep</a></p>
+<details><summary>What the A4 sheet measures</summary>
+<p>The four edges make a 297 × 210 mm ruler in the iPhone picture. Estimated positions from the top left of the sheet in this recording are 77 × 69 mm for the box, 123 × 91 mm for the keys and 226 × 119 mm for the tape. Raised objects distort the estimates. These are picture coordinates on the paper. The robot uses a different origin at its base.</p></details>
+<p><b>Next</b> · Pick up the keychain with the red rubber die, lift it, then check the post-lift pictures for a real grasp. The clear box is no longer a target.</p>
+<details open><summary>Pick pipeline · real arm, 20 December</summary>
+<p><b>Measured</b> · Pose moves now go to a position in millimetres. Each took about 1–2.5 seconds and stopped within about 3 mm of its target. Forward (+x) is toward the iPhone and +y is to the robot’s left. The arm stands on a raised mount, so the fingertips touched the table at about −20 mm. The table guard was lowered to −10 cm so the fingers could reach it. Pointing straight down, the fingers reached only about 50–70 mm high at 200–260 mm forward.</p>
+<p><b>Measured</b> · Two grasps on the clear box failed, and so did a six-point grid. The gripper reads about 0.004 after closing, empty or not, because the soft fingers squeeze flat. That number cannot tell us whether something was caught.</p>
+<p><b>Grasp check</b> · A vision model (gpt-5.6-terra) looks at the wrist and iPhone pictures and answers held or not in about 2 seconds. It correctly said “not held” for all five failed lifts. It wrongly said “held” for a picture taken before lifting, so we use it only after the lift. It never moves the arm.</p>
+<p><b>Plan</b> · Hover over the keychain, go down, close, lift, then ask the grasp check.</p>
+<p class="sub">Code: <code>tools/pick.py</code>, <code>tools/grasp_judge.py</code> · Log: <code>.arm-local/pick/moves.jsonl</code> · <a href="docs/arm.md">Notes</a></p></details>
+<p>Inside the arm are six little motors. Each can tell your Mac where it is. The USB cable carries messages both ways. The power cable gives the motors their strength.</p>
+<nav><a class="link" href="tests/so101-lab/pick-results/wrist.html">Simulate 18° bend</a><a class="link primary" href="tests/so101-lab/pick-results/orbit.html">▶ Rotate the 3D simulation</a><a class="link" target="_blank" rel="noopener" href="http://127.0.0.1:8793/viewer/">Open the 3D controls ↗</a><a class="link" href=".arm-local/robots/so_follower/follower.json" download="follower.json">Save follower.json ↓</a></nav>
+<p style="margin-top:12px"><b>Simulation</b> · The replay shows a 54 mm lift. Moving the block 3 mm improved the wider test from 71 to 81 clean lifts out of 120. <a href="#liftLab">See all results</a></p>
+<section style="margin-top:22px">
+<div class="row"><h2>Three camera views</h2><button id="freeze" disabled>Freeze pictures</button></div>
+<div class="eyes">
+<figure id="workspace"><figcaption><b>Table webcam</b><small>Waiting</small></figcaption><div class="view"><span>Open robot.html on this Mac</span><img alt="Table and workspace" hidden><svg id="paperMap" viewBox="0 0 640 480" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" aria-hidden="true"></svg></div></figure>
+<figure id="iphone"><figcaption><b>iPhone</b><small>Waiting</small></figcaption><div class="view"><span>Lock the iPhone and connect USB‑C</span><img alt="iPhone rear camera" hidden></div></figure>
+<figure id="wrist"><figcaption><b>Wrist camera</b><small>Waiting</small></figcaption><div class="view"><span>Open robot.html on this Mac</span><img alt="View past the gripper" hidden></div></figure>
+</div>
+<p id="paperHint">A4 check · Show the whole sheet with a little table around each edge.</p>
+<div class="sub" id="pictureNote">Keep the iPhone fixed above all four paper corners. Aim the webcam from the side to show the whole arm and fingertips. Freezing pictures does not stop the robot.</div>
+</section>
+<details open><summary>Dexterity lab · real arm and MuJoCo</summary>
+<p><b>Real arm</b> · Eight additional empty-gripper commands reached 33.44% opening and returned to 4.81%. Seven earlier commands also completed. Three repeat cycles reached 8.08% opening each time, then returned to 4.40–4.50%. No object was lifted. The jaw rested below the configured zero before the test.</p>
+<section id="liftLab" style="margin:20px 0;font:15px/1.5 system-ui,sans-serif">
+<style>#liftLab .bar{display:grid;grid-template-columns:108px 1fr 73px;align-items:center;gap:8px;margin:10px 0}#liftLab .track{background:#84949b30;height:13px;border-radius:4px}#liftLab i{display:block;height:100%;border-radius:4px;background:#19a58f}#liftLab strong{text-align:right;font-variant-numeric:tabular-nums}#liftLab button{font:inherit;cursor:pointer;border-radius:8px;color:inherit;border:1px solid #86979b80;background:transparent;padding:6px 10px}#liftLab [aria-pressed=true]{background:#ddd;color:#171717}#liftLab h2{font-size:20px;margin:0 0 6px}</style>
+<h2>Simulated lifts · 144 trials per row</h2>
+<p>Each object had to stay more than 3 cm above its starting height for the final 0.32 seconds without the arm touching the table.</p>
+<button type="button" aria-pressed="true">Object shape</button> <button type="button" aria-pressed="false">Cube weight</button>
+<div id="liftRows" aria-live="polite"></div>
+<div id="liftHint"></div>
+<script>
+(()=>{
+ const panel=document.querySelector('#liftLab'),buttons=panel.querySelectorAll('button');
+ const data=[[['20 mm cube',104],['Block',90],['Rigid key set',82],['Tape rim',36],['Thin tag',32],['Flat key',0]],[['12 g',104],['30 g',94],['60 g',84],['100 g',56],['150 g',49],['200 g',38]]];
+ function choose(k){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+ panel.querySelector('#liftRows').innerHTML=data[k].map(([n,v])=>'<div class="bar"><span>'+n+'</span><div class="track"><i style="width:'+v/144*100+'%"></i></div><strong>'+v+' / 144</strong></div>').join('');
+ panel.querySelector('#liftHint').textContent=k?'Same 20 mm cube, different model masses. These results do not establish a safe payload.':'The simulated arm waited 4.5 seconds after closing. Without that wait it missed all 864 lifts. Real keys can swing and snag, unlike the rigid model.';
+ }
+ buttons.forEach((b,j)=>b.onclick=()=>choose(j));choose(0);
+})();
+</script></section>
+<a href="tests/so101-lab/pick-results/replay.html">Side replay</a> · <a href="tests/so101-lab/pick-results/BLOCK.md">Block experiment</a> · <a href="tests/so101-lab/pick-results/README.md">Test method and limitations</a> · <a href="tests/so101-lab/pick-results/wait-4.5.csv" download>Lift results</a> · <a href="tests/so101-lab/pick-results/weights.csv" download>Weight results</a></details>
+<div class="split">
+<section class="map">
+<small>JOINT MAP &nbsp; / &nbsp; tap a number</small>
+<svg viewBox="0 0 320 230" role="group" aria-label="Diagram of the six motors, not the actual pose">
+<path d="M19 211H302" stroke="#98c5be" stroke-width="2"/>
+<g stroke="#173740" stroke-linejoin="round" stroke-linecap="round">
+<path d="M36 210L44 191H122L132 210Z" fill="#41717b" stroke-width="3"/>
+<path d="M82 190V160L128 55L221 95L250 122" stroke-width="37" fill="none"/>
+<path d="M82 190V160L128 55L221 95L250 122" stroke-width="30" stroke="#ffd054" fill="none"/>
+<path d="M84 137L108 83M153 56L202 77" stroke="white" stroke-width="5"/>
+<path d="M238 131L236 156L250 176M264 114L288 122L292 147" stroke-width="10" fill="none"/>
+<rect x="259" y="152" width="25" height="25" rx="5" fill="#36c7b3" stroke-width="2" transform="rotate(-20 271 164)"/>
+<path d="M206 113L221 128" stroke-width="8"/><circle cx="215" cy="123" r="7" fill="#fff" stroke-width="3"/>
+</g><g id="pins"></g></svg>
+<b id="part">1 · Base</b><p id="story">Turns the whole arm left or right, like shaking your head.</p>
+</section>
+<section><h2>Meet the six motors</h2><div id="joints"></div><div class="sub" id="note">Open robot.html on this Mac for live angles. The picture is a guide.</div></section>
+</div>
+<details><summary>Real wrist test · 5.01° measured</summary><p>From −109.34° the wrist reached −104.33° for a 6° command. The controller rejected the original return angle with HTTP 422 because it was just beyond the command limit. A return to −108.75° measured −108.46°. The motors were then disabled.</p></details>
+<aside><b>First movement test · completed</b><br>We asked the base to turn 3° and come back. It measured 4.66° at the start, 2.11° after turning and 4.22° on return. We turned the motors off after the test. Check the live label above for their current state.</aside>
+<details><summary>Camera setup and troubleshooting</summary>
+<p><b>iPhone</b> · Keep the phone locked, steady and connected by USB-C. Use the rear cameras. If a Trust prompt appears, unlock the phone, tap Trust, then lock it again. Keep Wi-Fi and Bluetooth on. If the feed pauses, tap Resume or lock the phone again. Keep the Mac lid open and connect its charger. The robot server keeps the Mac and its display awake during idle time.</p>
+<p>Keep the webcam fixed so you can see the table and gripper together. The wrist camera looks along the fingers. When they point up, you’ll see the ceiling. Different views help check a grasp, but they don’t give calibrated distances.</p>
+<p>Plug the two USB cameras into the same dock ports as before. The table webcam uses its port as part of its address. If a picture is missing, open the 3D controls to check the feed. Allow local network access for this page if your browser asks. Keep camera cables clear of the joints.</p>
+<p>With the motors disabled, cover each lens briefly to check the labels. The feeds are local, separately timed snapshots. A frozen picture is for inspection only.</p></details>
+<details open><summary>How do I start it tomorrow?</summary>
+<ol><li>Clamp the arm down. Support it, clear its reach and keep the power cutoff nearby. Connect the same arm by USB and power.</li>
+<li>In Finder, double-click <b>Start Jibnip.command</b> beside this page. Leave its window open. The page opens automatically. Just opening the HTML also works as a guide.</li>
+<li>Wait for fresh angles and <b>disabled</b>. A dash means no fresh reading. If the viewer is still starting, give it a few seconds and try the yellow button again.</li></ol></details>
+<details><summary>How do I move it from my Mac?</summary>
+<p>RUA is the helper that translates your clicks into motor instructions. We use it on this Mac. No cloud sign-in is needed.</p>
+<ol><li>With torque off, support the arm and gently move one joint a little by hand. The same part should move on screen. Check each one. Never force it.</li>
+<li>Only after checking the model, a safe supported starting pose and a clear path, select <b>Manual</b>. Keep people clear. <b>Connect &amp; Enable</b> makes the motors hold the arm. It can move.</li>
+<li>Choose <b>Set goal to current position</b>. Leave following while dragging off. Preview a tiny change. Only choose <b>Move to goal</b> when the entire path is clear.</li>
+<li><b>Stop arms</b> interrupts motion. Keep the physical cutoff reachable. <b>Disable &amp; Disconnect</b> can open the fingers and move home before letting go. Clear the return path and make sure the arm will be supported. Never close the laptop to stop motion.</li></ol></details>
+<details><summary>What is follower.json? Can I change it?</summary>
+<p>It’s a ruler for this arm. Each motor has a number (<code>id</code>), a mark for zero (<code>homing_offset</code>) and two ends (<code>range_min</code> and <code>range_max</code>). Those numbers are motor counts. The angles above use degrees. The gripper shows a percentage of its configured travel. Zero is the software’s closed reference. A negative reading means the fingers went past that reference. Do not use this number as a ruler for the gap.</p>
+<p>All 18 zero and end marks matched this arm at setup. Keep the file unchanged and private. Don’t use it on the second arm. Editing these numbers can make the screen disagree with the arm. To change a pose, use the viewer. To replace a motor or redo calibration, stop RUA first and use Hebbian’s setup wizard with the arm supported.</p>
+<p>The shoulder and elbow now use Hebbian’s recommended correction strength of 32, previously 16. This setting lives in the motors, separately from the file.</p></details>
+<details><summary>How can I change this page?</summary>
+<p>Open <code>robot.html</code> in a text editor. Change the words between the heading tags, or edit the six descriptions in <code>parts</code>. Save, then refresh the page. To add another tool, copy a link in <code>nav</code> and change its label and address. This changes only the guide.</p>
+<p><a href="docs/arm.md">Setup notes</a> · <a href="docs/brief.html">Hackathon brief</a></p></details>
+</main><footer class="sub">Hebbian RUA · Local USB · Jibnip</footer>
+<script>
+const parts=[
+['Base','Turns the whole arm left or right, like shaking your head.',82,194],
+['Shoulder','Lifts the upper arm away from the table or lowers it.',82,158],
+['Elbow','Bends or straightens the arm to change how far it reaches.',128,55],
+['Wrist bend','Points the fingers up or down.',221,95],
+['Wrist twist','Turns the hand like a key in a lock.',252,120],
+['Fingers','Opens and closes the gripper to pick things up.',287,130]];
+const el=id=>document.getElementById(id);
+function select(i){
+ el('part').textContent=(i+1)+' · '+parts[i][0];el('story').textContent=parts[i][1];
+ document.querySelectorAll('[data-j]').forEach(n=>{const on=Number(n.dataset.j)===i;n.classList.toggle('active',on);n.setAttribute('aria-pressed',on)});
+}
+parts.forEach(([name,desc,x,y],i)=>{
+ const b=document.createElement('button');b.dataset.j=i;b.innerHTML='<span>'+(i+1)+' · '+name+'</span><output>—</output>';b.onclick=()=>select(i);el('joints').append(b);
+ el('pins').insertAdjacentHTML('beforeend','<g class="pin" data-j="'+i+'" transform="translate('+x+' '+y+')"><circle r="15"/><text y="5">'+(i+1)+'</text></g>');
+});
+el('pins').onclick=e=>{const pin=e.target.closest('.pin');if(pin)select(+pin.dataset.j)};select(0);
+function show(){
+ const s=window.armSample,age=Date.now()-s?.time;
+ const fresh=s?.robot==='jibnip'&&s.degrees?.length===5&&Number.isFinite(s.openingPercent)&&age>=-1000&&age<4000;
+
+ const source=s?.paper?.source==='iphone'?'iphone':'workspace';
+ const box=el(source).querySelector('.view');
+ const sheet=fresh && !frozen && !box.querySelector('img').hidden && s.paper;
+ const map=el('paperMap');
+ if(map.parentNode!==box)box.append(map);
+ map.replaceChildren();
+ let msg='Waiting for the table camera';
+ if(frozen)msg='Paused with pictures';
+ if(sheet){
+  msg=sheet.edges.length?'Paper may be cut off on the '+sheet.edges.join(' and ')+'. Show all four edges.':sheet.corners.length!==4?'Lay the sheet flat with a border of table visible on all sides.':sheet.ready?'Four corner marks found. Check the outline against the paper.':'Paper outline found. Look for one black dot near each corner.';
+  if(sheet.corners.length===4){
+   const line=document.createElementNS(map.namespaceURI,'polygon');
+   line.setAttribute('points',sheet.corners.map(([x,y])=>[640*x,480*y].join(',')).join(' '));
+   line.setAttribute('fill','none');line.setAttribute('stroke','#00ad92');line.setAttribute('stroke-width',4);map.append(line);
+   for(const [x,y] of sheet.points){
+    const dot=document.createElementNS(map.namespaceURI,'circle');
+    dot.setAttribute('cx',640*x);dot.setAttribute('cy',480*y);dot.setAttribute('r',12);
+    dot.setAttribute('fill','none');dot.setAttribute('stroke','#e04b00');dot.setAttribute('stroke-width',4);map.append(dot);
+   }
+  }
+ }
+ el('paperHint').textContent='A4 check · '+(sheet?(source==='iphone'?'iPhone':'Table webcam')+' · ':'')+msg;
+ el('status').textContent=fresh?'Live · '+s.mode:'No live signal';
+ el('status').classList.toggle('ok',fresh&&s.mode==='disabled');
+ el('note').textContent=fresh?'Read at '+new Date(s.time).toLocaleTimeString()+' · five angles and gripper opening.':'Run Start Jibnip.command on this Mac for live readings.';
+ document.querySelectorAll('output').forEach((o,i)=>o.textContent=fresh?(i===5?s.openingPercent.toFixed(2)+'%':s.degrees[i].toFixed(1)+'°'):'—');
+}
+function update(){
+ show();const tag=document.createElement('script');tag.src='.arm-local/readings.js?t='+Date.now();
+ tag.onload=tag.onerror=()=>{tag.remove();show()};document.head.append(tag)
+}
+let frozen=false;
+const views=['workspace','iphone','wrist'].map(name=>{
+ const box=el(name), img=box.querySelector('img'), status=box.querySelector('small'), hint=box.querySelector('span');
+ let pending=false, last=0, next=0;
+ function missing(){
+  img.hidden=true;hint.hidden=false;status.textContent='Offline';hint.textContent=name==='iphone'?'Lock the iPhone, keep it connected and tap Resume if paused.':'Check the USB cable and RUA viewer';
+ }
+ function poll(){
+  if(frozen)return;
+  const now=Date.now();
+  if(last && now-last>2500)missing();
+  if(document.hidden || pending || now<next)return;
+  pending=true;
+  const frame=new Image();
+  const timeout=setTimeout(()=>{frame.onload=frame.onerror=null;pending=false;if(!frozen)missing()},2200);
+  frame.onload=()=>{
+   clearTimeout(timeout);pending=false;if(frozen||document.hidden)return;
+   last=Date.now();img.src=frame.src;img.hidden=false;hint.hidden=true;
+   status.textContent='Live · '+new Date(last).toLocaleTimeString();
+   el('freeze').disabled=false;
+  };
+  frame.onerror=()=>{clearTimeout(timeout);pending=false;next=Date.now()+(last?350:1200);if(!frozen && Date.now()-last>2500)missing()};
+  frame.src='http://127.0.0.1:8793/api/cameras/'+name+'?t='+now;
+ }
+ return {poll,freeze(){if(!img.hidden)status.textContent='Frozen · '+new Date(last).toLocaleTimeString()}};
+});
+el('freeze').onclick=()=>{
+ frozen=!frozen;
+ el('freeze').textContent=frozen?'Resume pictures':'Freeze pictures';
+ views.forEach(v=>frozen?v.freeze():v.poll());
+};
+if(location.protocol==='file:'){let turn=0;setInterval(()=>views[turn++%views.length].poll(),200);update();setInterval(update,1000);document.addEventListener('visibilitychange',show)}
+</script></html>

@@ -1,0 +1,26 @@
+{
+  "source": "GPT-6.3 Astra's own messages during the real final-take run (Codex thread 'Final take: Astra builds centre tower'), plus the user's live instructions. Times are UTC on 2026-12-20; map them to time-lapse frames using the frame file mtimes in .arm-local/timelapse/final-1/iphone/.",
+  "model": "gpt-6.3-astra",
+  "messages": [
+    {"t": "2026-12-20T06:41:28Z", "who": "astra", "text": "I'll read the run brief and the rua-cli skill first, then check the live cameras and controller before moving Jibnip."},
+    {"t": "2026-12-20T06:42:00Z", "who": "astra", "text": "The controller reports no interlocks, and the latest views show the work area clear of hands. I'll use a high hover to map the repositioned camera to the arm and check the space between the loose blocks."},
+    {"t": "2026-12-20T06:43:57Z", "who": "astra", "text": "The first yellow block lifted flat, with the jaw stopping at 9.3°. I skipped two tighter approaches where a neighboring blue block was under a finger. I'll place yellow on the clear half of the base and check the gap beside red."},
+    {"t": "2026-12-20T06:45:36Z", "who": "astra", "text": "Yellow and red now sit parallel with their ends aligned, and both stayed put after withdrawal. I'll use the isolated blue on the left for the first crosspiece and check that it spans both supports before release."},
+    {"t": "2026-12-20T06:47:37Z", "who": "astra", "text": "Blue stayed across both supports. The wrist camera now shows a cable loop beside the fixed finger while the arm holds red. I'm backing away at height to clear the loop before lowering the second crosspiece."},
+    {"t": "2026-12-20T06:47:58Z", "who": "user", "text": "Cable loop is fixed. Continue."},
+    {"t": "2026-12-20T06:48:01Z", "who": "astra", "text": "The new wrist view shows the loop clear of the fingers and the gap. I'll continue with red."},
+    {"t": "2026-12-20T06:48:54Z", "who": "astra", "text": "The second floor is standing, with blue and red across both base blocks. Green lifted flat for the third floor. I'll place it on the far side first so the final withdrawal can go straight out over the open side."},
+    {"t": "2026-12-20T06:50:54Z", "who": "astra", "text": "Both cameras show three floors standing with the gripper fully withdrawn. All six placements held."},
+    {"t": "2026-12-20T06:51:24Z", "who": "user", "text": "Can you do more floors? Just do 2 floors, 2 blocks each floor, on top of the current ones."},
+    {"t": "2026-12-20T06:51:31Z", "who": "astra", "text": "I'll aim for five floors total, adding two blocks per floor. The parked gripper sits directly over the tower, so I'll check the higher placements and the return path before building above it."},
+    {"t": "2026-12-20T06:54:13Z", "who": "astra", "text": "Yellow is stable on the fourth floor. Orange tipped in the jaws during the lift, even though the grip reading looked normal. I'll set it down away from the tower and regrip closer to the middle."},
+    {"t": "2026-12-20T06:55:31Z", "who": "astra", "text": "Four floors are standing. Orange stayed flat on the second lift and held beside yellow. I'll use yellow and blue for the fifth floor."},
+    {"t": "2026-12-20T06:57:29Z", "who": "astra", "text": "Blue is stable on the fifth floor. The arm reached the outer yellow without help and lifted it flat. I'll check the gap between the two top blocks as I lower it."},
+    {"t": "2026-12-20T06:58:17Z", "who": "astra", "text": "Five floors are standing and captured on both cameras."},
+    {"t": "2026-12-20T06:58:45Z", "who": "user", "text": "There's a last green block. Place it on the new floor, in the middle."},
+    {"t": "2026-12-20T06:58:55Z", "who": "astra", "text": "I'll aim to center green across the blue and yellow top blocks. I'll preview the extra height first so the fingers have room to open and lift away."},
+    {"t": "2026-12-20T06:59:43Z", "who": "astra", "text": "I saw a hand holding the cable near the edge of the side view and stopped the arm. I'll resume from fresh camera views."},
+    {"t": "2026-12-20T07:02:50Z", "who": "astra", "text": "Both cameras show the green block centered on top after withdrawal. I'll do the closed-gripper salute in the open space beside the tower."}
+  ],
+  "stats": {"jobs": 122, "grasps": 12, "blocks": 11, "levels": 6, "wall_seconds_to_withdrawal": 1246.5, "faults": 0, "jaw_contact_deg_range": [9.1, 9.9]}
+}

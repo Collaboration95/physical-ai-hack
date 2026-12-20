@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jibnip</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<main>
+ <header><strong><i></i>Jibnip</strong><div class="progress"><span id="floors">Floor 0 / 6</span><div id="bar"></div><span id="blocks">0 / 11 blocks</span></div></header>
+ <section>
+ <div class="stage">
+ <canvas id="view" aria-label="Jibnip SO-101 robot arm"></canvas>
+ <svg id="lines" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+ <div id="title">One more <em>game?</em></div>
+ <output id="bubble" hidden></output>
+ </div>
+ <aside>
+  <article>
+   <small id="thread">SO-101</small>
+   <h1>Codex thread</h1>
+   <span class="model">gpt-6.3-astra</span>
+   <div id="log" role="log"></div>
+  </article>
+  <div class="feeds">
+   <figure><img src="000.jpg" alt="Overhead" data-camera="iphone"><figcaption>Overhead</figcaption></figure>
+   <figure><img src="001.jpg" alt="Side" data-camera="workspace"><figcaption>Side</figcaption></figure>
+   <figure><img src="002.jpg" alt="Wrist" data-camera="wrist"><figcaption>Wrist</figcaption></figure>
+  </div>
+ </aside>
+ </section>
+ <form>
+  <button id="mic" type="button" aria-label="Speak a command"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg></button>
+  <div id="wave" aria-hidden="true"></div>
+  <input aria-label="Command" autocomplete="off" placeholder="Hey, can you set this up for me?">
+  <button id="send" aria-label="Send command"><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+  <small id="voice" role="status"></small>
+ </form>
+</main>
+<script type="module" src="app.js"></script>
+</html>

@@ -1,0 +1,266 @@
+diff --git a/examples/typescript/agent/src/loop.ts b/examples/typescript/agent/src/loop.ts
+index 7cfa004..e37dc0c 100644
+--- a/examples/typescript/agent/src/loop.ts
++++ b/examples/typescript/agent/src/loop.ts
+@@ -38,6 +38,7 @@ import {
+   type TokenUsage,
+ } from "./providers/types.js";
+ import type { FinishInput } from "./tools.js";
++import { jobClips, videoEnabled } from "./video.js";
+ import { AGENT_TOOLS, systemPrompt, TaskProgress } from "./tools.js";
+ import { KIND_ATTRIBUTE, markSpanError, withServerTrace } from "./tracing.js";
+ import { estimateModelCost, RunUsage, type UsageSnapshot } from "./usage.js";
+@@ -638,5 +639,14 @@ async function runTurns(
+     } else {
+       conversation.addToolResults(outcome.results);
+     }
++    if (
++      videoEnabled() &&
++      conversation.addVideos &&
++      outcome.results.some((result) => result.call.name === "run_job")
++    ) {
++      const history = environment.robot.jobImages();
++      if (history && history.images.length > 0)
++        conversation.addVideos(jobClips(history));
++    }
+   }
+ }
+diff --git a/examples/typescript/agent/src/providers/openai.ts b/examples/typescript/agent/src/providers/openai.ts
+index 1b36d3c..b780937 100644
+--- a/examples/typescript/agent/src/providers/openai.ts
++++ b/examples/typescript/agent/src/providers/openai.ts
+@@ -9,6 +9,7 @@ import type {
+   ResponseInputContent,
+   ResponseInputItem,
+ } from "openai/resources/responses/responses";
++import { answerVideoCall } from "../video.js";
+ import { OpenAIResponseError } from "./errors.js";
+ import {
+   type ConversationSettings,
+@@ -20,6 +21,7 @@ import {
+   observationImages,
+   parsedJsonArguments,
+   type TokenUsage,
++  type VideoClip,
+ } from "./types.js";
+ 
+ export function openaiUsage(response: Response): TokenUsage | null {
+@@ -77,6 +79,17 @@ export function openaiTurn(response: Response): ModelTurn | ModelRefusal {
+   };
+ }
+ 
++function addUsage(a: TokenUsage, b: TokenUsage): TokenUsage {
++  return {
++    ...b,
++    inputTokens: a.inputTokens + b.inputTokens,
++    cachedInputTokens: a.cachedInputTokens + b.cachedInputTokens,
++    outputTokens: a.outputTokens + b.outputTokens,
++    reasoningTokens: a.reasoningTokens + b.reasoningTokens,
++    cacheWriteTokens: a.cacheWriteTokens + b.cacheWriteTokens,
++  };
++}
++
+ function observationMessage(observation: Observation): ResponseInputItem {
+   const content: ResponseInputContent[] = [
+     ...observationImages(observation).flatMap(
+@@ -104,6 +117,10 @@ export class OpenAIConversation implements ModelConversation {
+   // WHY: Routes every turn of this run to the same cache; the prefix is already stable.
+   private readonly promptCacheKey = `hebbian-agent-${randomUUID()}`;
+   private pendingInput: ResponseInputItem[];
++  // CONSTRAINT: Hosted (server) video_read cannot be combined with function tools, so
++  // video is client-side: the app answers the model's reads from these clips.
++  private readonly clips = new Map<string, VideoClip>();
++  private videoCalls: { type: string }[] = [];
+ 
+   constructor(settings: ConversationSettings, client?: OpenAI) {
+     this.client =
+@@ -123,14 +140,55 @@ export class OpenAIConversation implements ModelConversation {
+     this.pendingInput = [observationMessage(settings.firstObservation)];
+   }
+ 
++  addVideos(clips: VideoClip[]): void {
++    const content: unknown[] = [];
++    for (const clip of clips) {
++      this.clips.set(clip.videoId, clip);
++      content.push(
++        { type: "input_text", text: clip.label },
++        { type: "input_video_reference", execution: "client", video_id: clip.videoId },
++      );
++    }
++    this.pendingInput.push({ role: "user", content } as ResponseInputItem);
++  }
++
+   async nextTurn(signal?: AbortSignal): Promise<ModelTurn | ModelRefusal> {
++    let usage: TokenUsage | null = null;
++    for (;;) {
++      const turn = await this.step(signal);
++      if (turn.usage)
++        usage = usage === null ? turn.usage : addUsage(usage, turn.usage);
++      const answers = this.videoCalls.map((call) =>
++        answerVideoCall(this.clips, call),
++      );
++      if (answers.length > 0)
++        console.error(
++          `video: model made ${answers.length} client video call(s): ${JSON.stringify(this.videoCalls.map(({ type, ...rest }) => ({ type, ...rest })))}`,
++        );
++      const pending = turn.kind === "turn" && turn.toolCalls.length > 0;
++      if (answers.length > 0 && !pending) {
++        this.pendingInput = answers as unknown as ResponseInputItem[];
++        continue;
++      }
++      this.pendingInput.push(...(answers as unknown as ResponseInputItem[]));
++      return { ...turn, usage };
++    }
++  }
++
++  private async step(signal?: AbortSignal): Promise<ModelTurn | ModelRefusal> {
+     const { reasoningEffort } = this.settings;
+     const request: ResponseCreateParamsNonStreaming = {
+       model: this.settings.model,
+       // CONSTRAINT: Instructions do not carry over a previous_response_id chain.
+       instructions: this.settings.systemPrompt,
+       input: this.pendingInput,
+-      tools: this.tools,
++      tools:
++        this.clips.size > 0
++          ? ([
++              ...this.tools,
++              { type: "video_read", execution: "client" },
++            ] as unknown as FunctionTool[])
++          : this.tools,
+       ...(this.previousResponseId === null
+         ? {}
+         : { previous_response_id: this.previousResponseId }),
+@@ -185,6 +243,11 @@ export class OpenAIConversation implements ModelConversation {
+     }
+     signal?.throwIfAborted();
+     const turn = openaiTurn(response);
++    this.videoCalls = (response.output as unknown as { type: string }[]).filter(
++      (item) =>
++        item.type === "video_metadata_call" ||
++        item.type === "video_read_call",
++    );
+     this.previousResponseId = response.id;
+     this.pendingInput = [];
+     return {
+diff --git a/examples/typescript/agent/src/providers/types.ts b/examples/typescript/agent/src/providers/types.ts
+index c41443b..df48bdf 100644
+--- a/examples/typescript/agent/src/providers/types.ts
++++ b/examples/typescript/agent/src/providers/types.ts
+@@ -153,8 +153,20 @@ interface ModelExchange {
+   output: unknown;
+ }
+ 
++/** Sampled job frames on the job's clock; the app serves the model's video_read calls from them. */
++export interface VideoClip {
++  videoId: string;
++  label: string;
++  frames: { t: number; jpeg: Uint8Array }[];
++  duration: number;
++  width: number;
++  height: number;
++}
++
+ export interface ModelConversation {
+   nextTurn(signal?: AbortSignal): Promise<ModelTurn | ModelRefusal>;
++  /** Optional: only OpenAI gpt-6.3-astra reads video (RUA_AGENT_VIDEO=1). */
++  addVideos?(clips: VideoClip[]): void;
+   addToolResults(results: RobotToolResult[], observation?: Observation): void;
+   addObservation(observation: Observation): void;
+ }
+diff --git a/examples/typescript/agent/src/video.ts b/examples/typescript/agent/src/video.ts
+new file mode 100644
+index 0000000..e5688d0
+--- /dev/null
++++ b/examples/typescript/agent/src/video.ts
+@@ -0,0 +1,90 @@
++import type { JobImageHistory } from "hebbian-rua";
++import type { VideoClip } from "./providers/types.js";
++
++/** Opt-in: RUA_AGENT_VIDEO=1 offers each run_job's sampled frames to the model as video. */
++export const videoEnabled = () => process.env["RUA_AGENT_VIDEO"] === "1";
++
++function jpegSize(jpeg: Uint8Array): { width: number; height: number } {
++  for (let i = 2; i + 9 < jpeg.length; ) {
++    if (jpeg[i] !== 0xff) return { width: 0, height: 0 };
++    const marker = jpeg[i + 1] ?? 0;
++    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc)
++      return {
++        height: ((jpeg[i + 5] ?? 0) << 8) | (jpeg[i + 6] ?? 0),
++        width: ((jpeg[i + 7] ?? 0) << 8) | (jpeg[i + 8] ?? 0),
++      };
++    i += 2 + (((jpeg[i + 2] ?? 0) << 8) | (jpeg[i + 3] ?? 0));
++  }
++  return { width: 0, height: 0 };
++}
++
++// WHY: The job's sampled JPEGs are the video: one clip per camera on the job's own clock
++// (elapsed seconds). No encoder is needed because the app answers the model's reads.
++export function jobClips(history: JobImageHistory): VideoClip[] {
++  return [...new Set(history.images.map((i) => i.camera))].map((camera) => {
++    const frames = history.images
++      .filter((i) => i.camera === camera)
++      .map((i) => ({ t: i.elapsedSeconds, jpeg: i.jpeg }));
++    const first = frames[0];
++    const last = frames[frames.length - 1];
++    const duration = (last?.t ?? 0) + 0.4;
++    return {
++      videoId: `job_${history.callId}_${camera}`.replace(/[^A-Za-z0-9_-]/g, "_"),
++      label: `Use the video_read tool to watch this video of run_job ${history.callId}, camera ${camera} (video_id ${`job_${history.callId}_${camera}`.replace(/[^A-Za-z0-9_-]/g, "_")}): ${frames.length} sampled frames (irregular, about 2 per second), job time +${(first?.t ?? 0).toFixed(1)}s to +${(last?.t ?? 0).toFixed(1)}s`,
++      frames,
++      duration,
++      ...jpegSize(first?.jpeg ?? new Uint8Array()),
++    };
++  });
++}
++
++type VideoCall = {
++  type: string;
++  call_id?: string;
++  video_id?: string;
++  start_seconds?: number;
++  end_seconds?: number;
++  modalities?: string[];
++  compression?: number;
++};
++
++/** Answer a client-side video_metadata_call or video_read_call from the registered clips. */
++export function answerVideoCall(clips: Map<string, VideoClip>, call: VideoCall) {
++  const clip = call.video_id ? clips.get(call.video_id) : undefined;
++  if (call.type === "video_metadata_call")
++    return {
++      type: "video_metadata_call_output",
++      execution: "client",
++      call_id: call.call_id,
++      output: clip
++        ? {
++            duration_seconds: clip.duration,
++            width: clip.width,
++            height: clip.height,
++            source_fps: clip.frames.length / clip.duration,
++            has_audio: false,
++          }
++        : "Unknown video.",
++    };
++  const start = call.start_seconds ?? 0;
++  const end = call.end_seconds ?? clip?.duration ?? 0;
++  const inRange = clip?.frames.filter((f) => f.t >= start && f.t < end) ?? [];
++  // WHY: Between samples the picture stays as it was, so a range with no sample
++  // gets the latest earlier frame at the range start.
++  const held = clip?.frames.filter((f) => f.t < start).at(-1);
++  const frames = inRange.length > 0 ? inRange : held ? [{ ...held, t: start }] : [];
++  return {
++    type: "video_read_call_output",
++    execution: "client",
++    call_id: call.call_id,
++    status: "completed",
++    output: clip
++      ? {
++          frames: frames.map((f) => ({
++            timestamp_seconds: f.t,
++            image_url: `data:image/jpeg;base64,${Buffer.from(f.jpeg).toString("base64")}`,
++          })),
++        }
++      : "Unknown video.",
++  };
++}
