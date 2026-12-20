@@ -1,8 +1,12 @@
-# Robot Cleanup · Team Hill Climb
+![Team Hill Climb — the sparkling summit from our film](docs/art/hill-climb.jpg)
+
+# Jibnip · Robot Cleanup
 
 **Who sets up Jenga after everyone walks away?** We built Jibnip, a robot that takes the scattered blocks and builds the next tower. On our final run, one SO-101 arm placed **11 blocks in 12 grasps**. Five pairs, then a single green block on top.
 
-![3D view of Jibnip with its camera feeds and the control interface, from our demo film](docs/art/jibnip.jpg)
+| Before | After the arm withdrew |
+| --- | --- |
+| ![Eleven scattered blocks on the table](docs/art/start.jpg) | ![Five pairs and a centered green cap](docs/art/tower.jpg) |
 
 [3D replay](#replay-the-run) · [Astra controller brief](hack/RUA-AGENT.md) · [Physical run log](hack/RUA-RUNS.md) · [MuJoCo experiments](tests/so101-lab/)
 
@@ -11,10 +15,6 @@
 Our early scripts could report a completed move with a finger resting on top of a block. We showed the failures to GPT-6.3 Astra. Its [recommendation](hack/EVAL-ASTRA.md) was to spend the remaining time knocking down five dominoes.
 
 With help from Hebbian Robotics, we recalibrated the arm and put **GPT-6.3 Astra in the control loop**. We kept the Jenga blocks.
-
-| Before | After the arm withdrew |
-| --- | --- |
-| ![Eleven scattered blocks on the table](docs/art/start.jpg) | ![Five pairs and a centered green cap](docs/art/tower.jpg) |
 
 ## How Astra and Hebbian RUA work together
 
@@ -25,7 +25,7 @@ With help from Hebbian Robotics, we recalibrated the arm and put **GPT-6.3 Astra
 
 We used **Hebbian Cloud RUA** for the second robot sequence in the film. The black-arm tower run documented here used Hebbian’s RUA server locally over USB. The white 3D arm in the interface visualizes the run using recorded joint feedback.
 
-![Exploded 3D view of the SO-101 with its camera, gripper, motors and arm sections](docs/art/exploded.jpg)
+![Our second robot stacking blocks with Cloud RUA, captured from the demo at 00:39](docs/art/cloud-rua.jpg)
 
 ## Why one extra grasp?
 
@@ -54,5 +54,7 @@ Open [the recorded 3D replay](http://127.0.0.1:8796/frame.html?replay=final-1&fp
 - [MuJoCo lab](tests/so101-lab/) contains the model, simulations and benchmark results. Simulation numbers are separate from hardware measurements.
 - [Bench notes](docs/arm.md), [dashboard](robot.html) and [hardware tools](tools/) document the physical setup. Hardware profiles and calibration stay private. The recorded poses are specific to our table and arm.
 - [Demo source](demo-site/) includes the Three.js room, arm and camera replay. [Hill Climb](demo/hillclimb/) is the animated team end card.
+
+![The opening particle swarm from our film](docs/art/swarm.jpg)
 
 Built by **Hill Climb** at the OpenAI × Hebbian Robotics Physical AI Hackathon.
